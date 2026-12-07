@@ -436,7 +436,7 @@
             .input-shell { padding:9px;gap:7px;border-radius:17px; }
             #chat-input { font-size:12px; }
             .composer-hint { display:none; }
-            .mobile-nav { position:absolute;z-index:10;bottom:0;left:0;right:0;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));padding:8px 4px max(8px,env(safe-area-inset-bottom));border-top:1px solid rgba(255,255,255,.09);background:rgba(24,19,37,.94);backdrop-filter:blur(22px); }
+            .mobile-nav { position:absolute;z-index:10;bottom:0;left:0;right:0;display:grid;grid-template-columns:repeat(5,1fr);padding:8px 7px max(8px,env(safe-area-inset-bottom));border-top:1px solid rgba(255,255,255,.09);background:rgba(24,19,37,.94);backdrop-filter:blur(22px); }
             .mobile-nav .nav-item { flex-direction:column;justify-content:center;gap:4px;padding:6px 2px;font-size:8px;text-align:center; }
             .mobile-nav .nav-item svg { width:17px;height:17px; }
             .list-content { width:calc(100% - 34px);padding:24px 0 24px; }
@@ -461,226 +461,6 @@
             .ai-status { max-width:118px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis; }
         }
         [hidden] { display:none !important; }
-
-
-
-        /* Ajustements d'affichage Rêve — sans toucher à l'introduction. */
-        #app {
-            height: 100dvh;
-            min-height: 0;
-            padding: clamp(8px, 1.2vh, 16px);
-        }
-        .app-shell { min-height: 0; }
-        .main-panel, .screen.active { min-height: 0; }
-        .chat-area {
-            flex: 1 1 auto;
-            min-height: 0;
-            padding-top: clamp(20px, 3vh, 32px);
-            padding-bottom: 14px;
-            gap: 17px;
-        }
-        .input-area {
-            flex: 0 0 auto;
-            width: min(calc(100% - 64px), 900px);
-            margin: 0 auto clamp(12px, 2vh, 20px);
-        }
-        .input-shell {
-            min-height: 68px;
-            align-items: center;
-            gap: 12px;
-            padding: 10px 12px 10px 14px;
-            border-radius: 19px;
-            background: linear-gradient(135deg, rgba(48,39,68,.96), rgba(35,29,51,.96));
-            border-color: rgba(190,168,255,.22);
-            box-shadow: 0 12px 34px rgba(0,0,0,.22), inset 0 1px 0 rgba(255,255,255,.06);
-        }
-        #chat-input {
-            min-height: 38px;
-            max-height: 120px;
-            padding: 9px 4px;
-            font-size: 14px;
-            line-height: 1.55;
-        }
-        .input-plus { width: 38px; height: 38px; flex-basis: 38px; border-radius: 13px; }
-        .send-btn { width: 40px; height: 40px; flex-basis: 40px; border-radius: 13px; }
-        .composer-hint { margin: 7px 4px 0; font-size: 9px; opacity: .82; }
-        .typing { min-height: 34px; }
-        @media (max-height: 760px) and (min-width: 681px) {
-            #app { padding: 8px; }
-            .input-area { margin-bottom: 9px; }
-            .composer-hint { display: none; }
-            .topbar { min-height: 66px; }
-            .chat-area { padding-top: 18px; padding-bottom: 8px; }
-        }
-        @media (max-width: 900px) and (min-width: 681px) {
-            .input-area { width: calc(100% - 38px); }
-        }
-        @media (max-width: 680px) {
-            #app { height: 100dvh; min-height: 0; padding: 0; }
-            .input-area { width: calc(100% - 26px); margin: 0 auto 10px; }
-            .input-shell { min-height: 60px; padding: 8px 9px; }
-            #chat-input { min-height: 36px; font-size: 13px; }
-        }
-
-
-        /* Rêve 2.0 — composants de travail, mémoire et navigation affinée */
-        .nav-symbol{width:17px;display:inline-grid;place-items:center;font-size:18px;line-height:1;color:currentColor}
-        .workspace-form{display:grid;gap:10px;padding:18px;margin:0 0 22px;border:1px solid rgba(190,168,255,.16);border-radius:18px;background:rgba(255,255,255,.035);box-shadow:0 12px 32px rgba(0,0,0,.12)}
-        .workspace-form input,.workspace-form textarea,.workspace-form select{width:100%;min-width:0;padding:12px 13px;border:1px solid rgba(255,255,255,.11);border-radius:11px;outline:0;background:rgba(255,255,255,.045);color:#f3efff;font:400 12px Inter,sans-serif}
-        .workspace-form input::placeholder,.workspace-form textarea::placeholder{color:#8c849c}
-        .workspace-form input:focus,.workspace-form textarea:focus,.workspace-form select:focus{border-color:rgba(174,145,255,.55);box-shadow:0 0 0 3px rgba(149,115,236,.08)}
-        .workspace-form textarea{min-height:92px;resize:vertical;line-height:1.6}.workspace-form select option{background:#211a30;color:#fff}
-        .form-row{display:flex;gap:9px;align-items:center}.form-row>*{flex:1}
-        .primary-action{display:inline-flex;justify-content:center;align-items:center;padding:11px 15px;border:1px solid rgba(191,169,255,.2);border-radius:11px;background:linear-gradient(130deg,#9c7beb,#7653ce);color:#fff;font:600 11px Inter,sans-serif;cursor:pointer;text-decoration:none;white-space:nowrap}
-        .primary-action:hover{filter:brightness(1.08);transform:translateY(-1px)}.file-action{position:relative;overflow:hidden}
-        .workspace-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-        .workspace-card{min-width:0;padding:16px;border:1px solid rgba(255,255,255,.09);border-radius:15px;background:rgba(255,255,255,.045)}
-        .workspace-card.is-done{opacity:.62}.workspace-card.is-done strong{text-decoration:line-through}
-        .workspace-card-top{display:flex;align-items:flex-start;justify-content:space-between;gap:9px}.workspace-card strong{color:#f1ecff;font-size:12px;line-height:1.5;overflow-wrap:anywhere}
-        .workspace-card p{margin:9px 0 13px;color:#a69db7;font-size:11px;line-height:1.7;white-space:pre-wrap;overflow-wrap:anywhere}
-        .workspace-badge{flex:0 0 auto;padding:5px 8px;border-radius:20px;background:rgba(164,133,246,.12);color:#c6b3ff;font-size:9px}
-        .workspace-actions{display:flex;flex-wrap:wrap;gap:7px}.mini-action,.quiet-action{padding:7px 10px;border:1px solid rgba(255,255,255,.11);border-radius:9px;background:rgba(157,124,239,.13);color:#d5c8ff;font:500 10px Inter,sans-serif;cursor:pointer}.quiet-action{background:transparent;color:#a49bb4}
-        .workspace-empty{grid-column:1/-1;padding:24px;border:1px dashed rgba(255,255,255,.13);border-radius:14px;color:#8e859e;font-size:11px;text-align:center}
-        .workspace-date{display:block;margin-top:6px;color:#9c8cbe;font-size:10px}
-        .knowledge-panel{margin-top:25px;padding:18px;border:1px solid rgba(255,255,255,.09);border-radius:16px;background:rgba(255,255,255,.025)}
-        .knowledge-heading{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:14px}.knowledge-heading strong{font-size:12px;color:#eee8ff}.knowledge-heading p{margin-top:5px;color:#9289a2;font-size:10px;line-height:1.6}
-        .knowledge-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 0;border-top:1px solid rgba(255,255,255,.07);color:#c9c1d8;font-size:11px}.knowledge-row span{overflow-wrap:anywhere}
-        .answer-feedback{display:flex;gap:8px;margin-top:9px}.answer-feedback button{padding:4px 7px;border:0;border-radius:7px;background:rgba(255,255,255,.045);color:#948aa7;font:500 9px Inter,sans-serif;cursor:pointer}.answer-feedback button:hover{color:#d2c3ff;background:rgba(157,124,239,.12)}
-        .input-area{width:min(calc(100% - 48px),900px);margin-bottom:clamp(10px,1.5vh,16px)}
-        .chat-area{padding-bottom:10px}.input-shell{box-shadow:0 16px 42px rgba(0,0,0,.27),0 0 0 1px rgba(179,151,255,.035),inset 0 1px 0 rgba(255,255,255,.07)}
-        @media(max-width:680px){.workspace-list{grid-template-columns:1fr}.form-row{flex-wrap:wrap}.form-row>*{flex:1 1 40%}.form-row .primary-action{flex:1 1 100%}.knowledge-heading{align-items:flex-start;flex-direction:column}.mobile-nav .nav-item{font-size:7px}.mobile-nav .nav-item svg{width:15px;height:15px}}
-
-    
-
-        /* CORRECTIF RÊVE 2.0.1 — zone de saisie toujours accessible */
-        html, body {
-            width: 100%;
-            height: 100%;
-            min-height: 0;
-            overflow: hidden;
-        }
-        #app {
-            width: 100%;
-            height: 100vh;
-            height: 100dvh;
-            min-height: 0;
-            overflow: hidden;
-        }
-        .app-shell {
-            width: 100%;
-            height: 100%;
-            min-height: 0;
-            grid-template-rows: minmax(0, 1fr);
-            overflow: hidden;
-        }
-        .main-panel {
-            height: 100%;
-            min-height: 0;
-            overflow: hidden;
-        }
-        .screen#screen-chat {
-            flex: 1 1 0%;
-            height: 0;
-            min-height: 0;
-            overflow: hidden;
-        }
-        #screen-chat .chat-area {
-            flex: 1 1 0%;
-            min-height: 0;
-            overflow-y: auto;
-            overscroll-behavior: contain;
-        }
-        #screen-chat .input-area {
-            position: relative;
-            z-index: 5;
-            flex: 0 0 auto;
-            width: min(calc(100% - 64px), 900px);
-            max-width: 900px;
-            margin: 0 auto 14px;
-            padding: 8px 0 0;
-            background: linear-gradient(180deg, rgba(23,19,34,0), rgba(23,19,34,.96) 24%);
-        }
-        #screen-chat .input-shell {
-            min-height: 66px;
-            align-items: center;
-        }
-        #screen-chat #chat-input {
-            min-height: 40px;
-            max-height: 112px;
-            overflow-y: auto;
-        }
-        #screen-chat .composer-hint {
-            margin-top: 5px;
-        }
-        @media (max-height: 760px) and (min-width: 681px) {
-            #screen-chat .input-area { margin-bottom: 8px; padding-top: 4px; }
-            #screen-chat .input-shell { min-height: 58px; }
-            #screen-chat #chat-input { min-height: 34px; }
-            #screen-chat .composer-hint { display: none; }
-        }
-        @media (max-width: 680px) {
-            #app { height: 100dvh; min-height: 0; padding: 0; }
-            .app-shell { height: 100%; }
-            .main-panel { padding-bottom: 68px; }
-            .screen#screen-chat { height: 0; }
-            #screen-chat .input-area {
-                width: calc(100% - 26px);
-                margin: 0 auto 10px;
-                padding-top: 5px;
-            }
-            #screen-chat .input-shell { min-height: 60px; }
-        }
-
-
-        /* RÊVE 2.1 — layout stable : la conversation défile, le compositeur reste ancré */
-        html, body { width:100%; height:100%; min-height:0; overflow:hidden; }
-        #app { width:100%; height:100vh; height:100dvh; min-height:0; padding:clamp(8px,1.1vh,14px); overflow:hidden; }
-        .app-shell { width:100%; height:100%; min-height:0; grid-template-rows:minmax(0,1fr); overflow:hidden; }
-        .main-panel { display:flex; flex-direction:column; height:100%; min-height:0; padding:0; overflow:hidden; }
-        .topbar { flex:0 0 auto; }
-        .screen { display:none; flex:1 1 0; min-height:0; height:auto; flex-direction:column; overflow:hidden; }
-        .screen.active { display:flex; }
-        #screen-chat { flex:1 1 0; min-height:0; height:auto; overflow:hidden; }
-        #screen-chat .chat-area { flex:1 1 0; min-height:0; height:auto; overflow-x:hidden; overflow-y:auto; overscroll-behavior:contain; padding:clamp(18px,2.6vh,30px) max(6%,calc((100% - 820px)/2)) 18px; }
-        #screen-chat .input-area { position:relative; z-index:5; flex:0 0 auto; width:min(calc(100% - 52px),900px); max-width:900px; margin:0 auto clamp(10px,1.4vh,16px); padding:0; background:transparent; }
-        #screen-chat .input-shell { min-height:64px; display:flex; align-items:center; gap:11px; padding:10px 12px 10px 14px; border-radius:21px; border:1px solid rgba(190,168,255,.25); background:linear-gradient(135deg,rgba(49,40,70,.97),rgba(31,26,46,.97)); box-shadow:0 16px 42px rgba(0,0,0,.28),0 0 0 1px rgba(179,151,255,.035),inset 0 1px 0 rgba(255,255,255,.07); backdrop-filter:blur(24px); }
-        #screen-chat .input-shell:focus-within { border-color:rgba(190,164,255,.58); box-shadow:0 0 0 4px rgba(149,115,236,.10),0 16px 42px rgba(0,0,0,.28); }
-        #screen-chat #chat-input { min-height:38px; max-height:112px; overflow-y:auto; padding:8px 4px; font-size:14px; }
-        #screen-chat .input-plus { width:38px; height:38px; flex-basis:38px; border-radius:13px; }
-        #screen-chat .send-btn { width:40px; height:40px; flex-basis:40px; border-radius:14px; }
-        #screen-chat .composer-hint { margin:6px 4px 0; font-size:9px; }
-        .list-content { min-height:0; }
-        @media (max-height:760px) and (min-width:681px) {
-          #app { padding:7px; }
-          .topbar { min-height:62px; padding-top:10px; padding-bottom:10px; }
-          #screen-chat .chat-area { padding-top:14px; padding-bottom:8px; }
-          #screen-chat .input-area { margin-bottom:7px; }
-          #screen-chat .input-shell { min-height:56px; }
-          #screen-chat #chat-input { min-height:32px; }
-          #screen-chat .composer-hint { display:none; }
-        }
-        @media (max-width:680px) {
-          #app { height:100vh; height:100dvh; min-height:0; padding:0; }
-          .app-shell { height:100%; grid-template-columns:minmax(0,1fr); border:0; border-radius:0; }
-          .sidebar { display:none; }
-          .main-panel { height:100%; min-height:0; padding:0 0 66px; }
-          .topbar { min-height:60px; padding:10px 15px; }
-          #screen-chat { height:auto; min-height:0; }
-          #screen-chat .chat-area { padding:18px 15px 12px; }
-          #screen-chat .input-area { width:calc(100% - 24px); margin:0 auto 8px; }
-          #screen-chat .input-shell { min-height:58px; padding:8px 9px; gap:7px; border-radius:18px; }
-          #screen-chat #chat-input { min-height:36px; max-height:100px; font-size:13px; }
-          #screen-chat .input-plus { width:35px; height:35px; flex-basis:35px; }
-          #screen-chat .send-btn { width:38px; height:38px; flex-basis:38px; }
-          #screen-chat .composer-hint { display:none; }
-          .mobile-nav { position:absolute; z-index:20; bottom:0; left:0; right:0; }
-          .message { max-width:94%; }
-        }
-        @media (max-width:380px) {
-          #screen-chat .input-area { width:calc(100% - 16px); }
-          #screen-chat .input-shell { gap:5px; padding:7px; }
-          .mobile-nav .nav-item { font-size:7px; }
-        }
 
     </style>
 </head>
@@ -714,8 +494,6 @@
             <button class="nav-item active" onclick="switchScreen('chat')" data-screen="chat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M20 11.5a7.5 7.5 0 0 1-7.5 7.5H5l-1 2v-5.5A7.5 7.5 0 1 1 20 11.5Z"/></svg>Conversation</button>
             <button class="nav-item" onclick="switchScreen('tasks')" data-screen="tasks"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M9 6h11M9 12h11M9 18h11"/><path d="m3 6 1.3 1.3L6.5 5M3 12l1.3 1.3L6.5 11M3 18l1.3 1.3L6.5 17"/></svg>Tâches</button>
             <button class="nav-item" onclick="switchScreen('notes')" data-screen="notes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M6 3h9l4 4v14H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Z"/><path d="M14 3v5h5M8 13h8M8 17h6"/></svg>Notes</button>
-            <button class="nav-item" onclick="switchScreen('projects')" data-screen="projects"><span class="nav-symbol">◇</span>Projets</button>
-            <button class="nav-item" onclick="switchScreen('memory')" data-screen="memory"><span class="nav-symbol">✧</span>Mémoire</button>
             <button class="nav-item" onclick="switchScreen('history')" data-screen="history"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Historique</button>
           </nav>
           <div class="side-label">Conversations récentes</div>
@@ -770,30 +548,29 @@
           </section>
 
           <section class="screen" id="screen-tasks">
-            <div class="list-content"><div class="page-intro"><div class="eyebrow">ESPACE PERSONNEL</div><h2>Tâches</h2><p>Organise tes priorités et suis leur avancement.</p></div>
-              <form class="workspace-form" onsubmit="createTask(event)"><input id="task-title" maxlength="180" required placeholder="Quelle est la prochaine tâche ?"><input id="task-details" maxlength="1000" placeholder="Détail (facultatif)"><div class="form-row"><select id="task-priority"><option value="normale">Priorité normale</option><option value="haute">Priorité haute</option><option value="basse">Priorité basse</option></select><input id="task-date" type="date"><button class="primary-action" type="submit">Ajouter la tâche</button></div></form>
-              <div class="workspace-list" id="tasks-list"><div class="workspace-empty">Tes tâches apparaîtront ici.</div></div>
+            <div class="list-content">
+              <div class="page-intro"><div class="eyebrow">ESPACE PERSONNEL</div><h2>Tâches</h2><p>Un espace simple pour garder le fil de ce que tu veux accomplir.</p></div>
+              <div class="section-label">Aujourd’hui</div>
+              <div class="card-grid">
+                <div class="card"><div class="task-row"><div class="checkbox" onclick="this.classList.toggle('checked')"></div><div class="task-text"><div class="card-title">Finaliser une idée importante</div><div class="card-sub">À organiser</div></div><div class="priority high"></div></div></div>
+                <div class="card"><div class="task-row"><div class="checkbox" onclick="this.classList.toggle('checked')"></div><div class="task-text"><div class="card-title">Préparer les prochaines étapes</div><div class="card-sub">Priorité normale</div></div><div class="priority"></div></div></div>
+              </div>
+              <div class="section-label">À venir</div>
+              <div class="card-grid"><div class="card"><div class="task-row"><div class="checkbox" onclick="this.classList.toggle('checked')"></div><div class="task-text"><div class="card-title">Revoir les objectifs de la semaine</div><div class="card-sub">À planifier</div></div><div class="priority"></div></div></div></div>
             </div>
           </section>
+
           <section class="screen" id="screen-notes">
-            <div class="list-content"><div class="page-intro"><div class="eyebrow">ESPACE PERSONNEL</div><h2>Notes</h2><p>Conserve tes idées et retrouve-les quand tu en as besoin.</p></div>
-              <form class="workspace-form" onsubmit="createNote(event)"><input id="note-title" maxlength="180" required placeholder="Titre de la note"><textarea id="note-content" maxlength="30000" required placeholder="Écris ton idée, tes informations ou tes réflexions…"></textarea><button class="primary-action" type="submit">Enregistrer la note</button></form>
-              <div class="workspace-list" id="notes-list"><div class="workspace-empty">Tes notes apparaîtront ici.</div></div>
+            <div class="list-content">
+              <div class="page-intro"><div class="eyebrow">ESPACE PERSONNEL</div><h2>Notes</h2><p>Rassemble ici les idées que tu ne veux pas perdre.</p></div>
+              <div class="card-grid">
+                <div class="card note-card"><div class="note-top"><span class="note-mark">✦</span><span class="note-date">À garder</span></div><div class="card-title">Idées à explorer</div><div class="card-sub">Les premières pensées, les pistes et les projets à développer.</div></div>
+                <div class="card note-card"><div class="note-top"><span class="note-mark">✎</span><span class="note-date">Personnel</span></div><div class="card-title">Réflexions</div><div class="card-sub">Un endroit pour prendre du recul et organiser ses idées.</div></div>
+                <div class="card note-card"><div class="note-top"><span class="note-mark">⌁</span><span class="note-date">Inspiration</span></div><div class="card-title">Direction artistique</div><div class="card-sub">Lumière violette, profondeur, finesse et fluidité.</div></div>
+              </div>
             </div>
           </section>
-          <section class="screen" id="screen-projects">
-            <div class="list-content"><div class="page-intro"><div class="eyebrow">ESPACE DE CRÉATION</div><h2>Projets</h2><p>Regroupe tes objectifs et garde une vue claire sur chaque projet.</p></div>
-              <form class="workspace-form" onsubmit="createProject(event)"><input id="project-name" maxlength="100" required placeholder="Nom du projet"><textarea id="project-description" maxlength="1500" placeholder="Description et objectif du projet"></textarea><button class="primary-action" type="submit">Créer le projet</button></form>
-              <div class="workspace-list" id="projects-list"><div class="workspace-empty">Tes projets apparaîtront ici.</div></div>
-            </div>
-          </section>
-          <section class="screen" id="screen-memory">
-            <div class="list-content"><div class="page-intro"><div class="eyebrow">MÉMOIRE CONTRÔLABLE</div><h2>Mémoire de Rêve</h2><p>Ajoute uniquement les informations que tu souhaites que Rêve réutilise. Tu peux les modifier ou les supprimer à tout moment.</p></div>
-              <form class="workspace-form" onsubmit="saveMemory(event)"><input id="memory-category" maxlength="40" placeholder="Catégorie (ex. Préférence, Projet)" value="Personnel"><textarea id="memory-text" maxlength="4000" required placeholder="Que souhaites-tu que Rêve retienne ?"></textarea><button class="primary-action" type="submit">Enregistrer dans ma mémoire</button></form>
-              <div class="workspace-list" id="memory-list"><div class="workspace-empty">Aucun souvenir enregistré.</div></div>
-              <div class="knowledge-panel"><div class="knowledge-heading"><div><strong>Documents de référence</strong><p>Ajoute des fichiers texte pour permettre à Rêve d'en retrouver des passages localement.</p></div><label class="primary-action file-action">Ajouter un document<input type="file" accept=".txt,.md,.csv,.json" onchange="saveKnowledgeFile(this)" hidden></label></div><div id="knowledge-list" class="workspace-list"></div></div>
-            </div>
-          </section>
+
           <section class="screen" id="screen-history">
             <div class="list-content"><div class="page-intro"><div class="eyebrow">ESPACE PERSONNEL</div><h2>Historique</h2><p>Retrouve tes conversations enregistrées sur cet appareil.</p></div><div class="history-list" id="history-list"><div class="card"><div class="card-sub">Aucune conversation enregistrée pour le moment.</div></div></div></div>
           </section>
@@ -806,8 +583,6 @@
                 <div class="settings-item"><span>État de l'intelligence</span><span class="settings-value" id="profile-ai-state">Moteur à installer</span></div>
                 <div class="settings-item"><span>Modèle local</span><span class="settings-value">Qwen3 · 1.7B</span></div>
                 <div class="settings-item"><span>Confidentialité</span><span class="settings-value">Traitement local</span></div>
-                <div class="settings-item"><span>Identité</span><span class="settings-value">Rêve · intelligence personnelle</span></div>
-                <div class="settings-item"><span>Évolution</span><span class="settings-value">Retours enregistrés localement</span></div>
                 <div class="settings-item"><span>Session</span><button onclick="logoutOrGuest()" id="logout-button">Quitter le profil</button></div>
               </div>
             </div>
@@ -818,9 +593,6 @@
           <button class="nav-item active" onclick="switchScreen('chat')" data-screen="chat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M20 11.5a7.5 7.5 0 0 1-7.5 7.5H5l-1 2v-5.5A7.5 7.5 0 1 1 20 11.5Z"/></svg>Chat</button>
           <button class="nav-item" onclick="switchScreen('tasks')" data-screen="tasks"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M9 6h11M9 12h11M9 18h11M3 6l2 2 3-3M3 12l2 2 3-3"/></svg>Tâches</button>
           <button class="nav-item" onclick="switchScreen('notes')" data-screen="notes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M6 3h9l4 4v14H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Z"/><path d="M14 3v5h5"/></svg>Notes</button>
-          <button class="nav-item" onclick="switchScreen('projects')" data-screen="projects"><span class="nav-symbol">◇</span>Projets</button>
-          <button class="nav-item" onclick="switchScreen('memory')" data-screen="memory"><span class="nav-symbol">✧</span>Mémoire</button>
-
           <button class="nav-item" onclick="switchScreen('history')" data-screen="history"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Historique</button>
           <button class="nav-item" onclick="switchScreen('profile')" data-screen="profile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>Profil</button>
         </nav>
@@ -1038,7 +810,6 @@
             document.getElementById('logout-button').textContent = currentProfile.guest ? 'Revenir à la connexion' : 'Se déconnecter';
             switchScreen('chat');
             await updateAIStatus();
-            await Promise.all(['tasks','notes','projects','memory'].map(loadWorkspace));
             const data = await api('/api/conversations');
             const conversations = data.conversations || [];
             if (conversations.length) {
@@ -1186,7 +957,6 @@
             const text = document.createElement('div');
             text.textContent = content;
             body.appendChild(text);
-            if (role !== 'user') { const feedback=document.createElement('div'); feedback.className='answer-feedback'; const good=document.createElement('button');good.type='button';good.textContent='Utile';good.onclick=()=>rateLastAnswer('useful'); const bad=document.createElement('button');bad.type='button';bad.textContent='À améliorer';bad.onclick=()=>rateLastAnswer('not-useful');feedback.append(good,bad);body.appendChild(feedback); }
             article.append(avatar, body);
             area.appendChild(article);
             area.scrollTop = area.scrollHeight;
@@ -1286,58 +1056,11 @@
         function switchScreen(name) {
             document.querySelectorAll('.screen').forEach(screen => screen.classList.toggle('active', screen.id === 'screen-' + name));
             document.querySelectorAll('.nav-item[data-screen]').forEach(button => button.classList.toggle('active', button.dataset.screen === name));
-            const headings = { chat: 'Conversation', tasks: 'Tâches', notes: 'Notes', projects: 'Projets', memory: 'Mémoire', history: 'Historique', profile: 'Profil & paramètres' };
+            const headings = { chat: 'Conversation', tasks: 'Tâches', notes: 'Notes', history: 'Historique', profile: 'Profil & paramètres' };
             const heading = document.getElementById('screen-heading');
             if (heading) heading.textContent = headings[name] || 'Rêve';
             if (name === 'history') refreshConversationLists().catch(error => showToast(error.message));
-            if (['tasks','notes','projects','memory'].includes(name)) loadWorkspace(name).catch(error => showToast(error.message));
         }
-        // ========== ESPACE DE TRAVAIL, MÉMOIRE ET CONNAISSANCES LOCALES ==========
-        const workspaceRoutes = { tasks:'/api/tasks', notes:'/api/notes', projects:'/api/projects', memory:'/api/memories' };
-        function makeWorkspaceCard(title, description, meta, actions) {
-            const card=document.createElement('article'); card.className='workspace-card';
-            const top=document.createElement('div'); top.className='workspace-card-top';
-            const heading=document.createElement('strong'); heading.textContent=title; top.appendChild(heading);
-            if(meta){const badge=document.createElement('span');badge.className='workspace-badge';badge.textContent=meta;top.appendChild(badge)}
-            const body=document.createElement('p');body.textContent=description||'';card.append(top,body);
-            const footer=document.createElement('div');footer.className='workspace-actions'; actions.forEach(a=>footer.appendChild(a));card.appendChild(footer);return card;
-        }
-        function actionButton(label, handler, subtle=false) { const b=document.createElement('button');b.type='button';b.className=subtle?'quiet-action':'mini-action';b.textContent=label;b.addEventListener('click',handler);return b; }
-        async function loadWorkspace(name) {
-            const endpoint=workspaceRoutes[name]; if(!endpoint)return;
-            const data=await api(endpoint); const items=data.items||[];
-            const target=document.getElementById(name==='tasks'?'tasks-list':name==='notes'?'notes-list':name==='projects'?'projects-list':'memory-list');
-            if(!target)return; target.innerHTML='';
-            if(!items.length){const empty=document.createElement('div');empty.className='workspace-empty';empty.textContent=({tasks:'Aucune tâche pour le moment. Ajoute ta première priorité.',notes:'Aucune note enregistrée.',projects:'Aucun projet créé.',memory:'Aucun souvenir enregistré. Rêve ne conserve rien ici sans ton accord.'})[name];target.appendChild(empty);}
-            items.forEach(item=>{
-                let card;
-                if(name==='tasks'){
-                    card=makeWorkspaceCard(item.title,item.details, item.done?'Terminée':('Priorité '+item.priority),[]);
-                    card.classList.toggle('is-done',!!item.done);
-                    if(item.dueDate){const due=document.createElement('small');due.className='workspace-date';due.textContent='Échéance : '+item.dueDate;card.querySelector('p').append(' ',due)}
-                    card.querySelector('.workspace-actions').append(actionButton(item.done?'Marquer à faire':'Terminer',async()=>{await api(endpoint+'/'+item.id,{method:'PATCH',body:JSON.stringify({done:!item.done})});loadWorkspace(name)}),actionButton('Supprimer',async()=>{if(confirm('Supprimer cette tâche ?')){await api(endpoint+'/'+item.id,{method:'DELETE'});loadWorkspace(name)}},true));
-                } else if(name==='notes'){
-                    card=makeWorkspaceCard(item.title,item.content,new Date(item.updatedAt).toLocaleDateString('fr-FR'),[]);
-                    card.querySelector('.workspace-actions').append(actionButton('Supprimer',async()=>{if(confirm('Supprimer cette note ?')){await api(endpoint+'/'+item.id,{method:'DELETE'});loadWorkspace(name)}},true));
-                } else if(name==='projects'){
-                    card=makeWorkspaceCard(item.name,item.description,item.status,[]);
-                    card.querySelector('.workspace-actions').append(actionButton(item.status==='Terminé'?'Réactiver':'Marquer terminé',async()=>{await api(endpoint+'/'+item.id,{method:'PATCH',body:JSON.stringify({status:item.status==='Terminé'?'Actif':'Terminé'})});loadWorkspace(name)}),actionButton('Supprimer',async()=>{if(confirm('Supprimer ce projet ?')){await api(endpoint+'/'+item.id,{method:'DELETE'});loadWorkspace(name)}},true));
-                } else {
-                    card=makeWorkspaceCard(item.text,item.category||'Personnel',new Date(item.createdAt).toLocaleDateString('fr-FR'),[]);
-                    card.querySelector('.workspace-actions').append(actionButton('Supprimer ce souvenir',async()=>{if(confirm('Supprimer ce souvenir de la mémoire de Rêve ?')){await api(endpoint+'/'+item.id,{method:'DELETE'});loadWorkspace(name)}},true));
-                }
-                target.appendChild(card);
-            });
-            if(name==='memory')loadKnowledge();
-        }
-        async function createTask(event){event.preventDefault();const title=document.getElementById('task-title').value.trim();if(!title)return;await api('/api/tasks',{method:'POST',body:JSON.stringify({title,details:document.getElementById('task-details').value,priority:document.getElementById('task-priority').value,dueDate:document.getElementById('task-date').value})});event.target.reset();loadWorkspace('tasks');showToast('Tâche enregistrée.');}
-        async function createNote(event){event.preventDefault();await api('/api/notes',{method:'POST',body:JSON.stringify({title:document.getElementById('note-title').value,content:document.getElementById('note-content').value})});event.target.reset();loadWorkspace('notes');showToast('Note enregistrée localement.');}
-        async function createProject(event){event.preventDefault();await api('/api/projects',{method:'POST',body:JSON.stringify({name:document.getElementById('project-name').value,description:document.getElementById('project-description').value})});event.target.reset();loadWorkspace('projects');showToast('Projet créé.');}
-        async function saveMemory(event){event.preventDefault();await api('/api/memories',{method:'POST',body:JSON.stringify({text:document.getElementById('memory-text').value,category:document.getElementById('memory-category').value})});document.getElementById('memory-text').value='';loadWorkspace('memory');showToast('Souvenir ajouté à la mémoire de Rêve.');}
-        async function saveKnowledgeFile(input){const file=input.files&&input.files[0];if(!file)return;if(file.size>300*1024){showToast('Limite : 300 Ko par document.');input.value='';return;}try{const content=await file.text();await api('/api/knowledge',{method:'POST',body:JSON.stringify({name:file.name,content})});await loadKnowledge();showToast('Document ajouté à la bibliothèque locale.');}catch(e){showToast(e.message)}input.value='';}
-        async function loadKnowledge(){const target=document.getElementById('knowledge-list');if(!target)return;const data=await api('/api/knowledge');target.innerHTML='';if(!(data.documents||[]).length){target.textContent='Aucun document ajouté.';return;}data.documents.forEach(doc=>{const row=document.createElement('div');row.className='knowledge-row';const name=document.createElement('span');name.textContent=doc.name;const del=actionButton('Retirer',async()=>{await api('/api/knowledge/'+doc.id,{method:'DELETE'});loadKnowledge()},true);row.append(name,del);target.append(row)});}
-        async function rateLastAnswer(rating){try{await api('/api/feedback',{method:'POST',body:JSON.stringify({rating})});showToast('Merci, ton retour a été enregistré localement.');}catch(e){showToast(e.message)}}
-
         function showToast(message) {
             const toast = document.getElementById('toast');
             if (!toast) return;

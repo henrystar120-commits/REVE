@@ -1,0 +1,40 @@
+RÊVE — PATCH CLIENT + CERVEAU IA LOCAL
+=====================================
+
+CORRECTIONS
+- Le JavaScript de Rêve est maintenant dans une seule balise <script> valide.
+- Le bouton « Nouvelle conversation » crée une conversation dans le stockage local.
+- Les conversations récentes et l'historique sont chargés depuis Rêve Core.
+- L'envoi de message passe par /api/chat et reçoit une vraie réponse du modèle local.
+- Les réponses prédéfinies de l'ancienne maquette ont été retirées.
+- L'introduction d'origine (textes, animation et rythme) a été conservée.
+
+LE CERVEAU
+- Rêve Core : server.js (serveur, comptes, historique, contexte, orchestration).
+- Modèle de langage : Qwen3 1.7B exécuté localement par Ollama.
+- Taille indiquée par la bibliothèque Ollama : environ 1,4 Go.
+- Après téléchargement, l'inférence s'effectue sur cet ordinateur sans API OpenAI, Gemini, Anthropic ou autre fournisseur cloud.
+- Le modèle n'est pas entraîné de zéro : Rêve utilise un modèle à poids ouverts comme cerveau de langage, et le code du projet gère l'interface, la mémoire et les échanges.
+- Un modèle 1.7B est modeste : il sera utile pour discuter, expliquer, écrire et coder, mais n'atteindra pas les performances de ChatGPT.
+
+INSTALLATION
+1. Extrais ce ZIP par-dessus le dossier REVE-LOCAL-MOTEUR existant et accepte le remplacement des fichiers.
+2. Lance INSTALLER-MOTEUR-IA.bat une première fois.
+   - Si Ollama n'est pas installé, l'installateur ouvre la page officielle Windows.
+   - Une fois Ollama installé, relance le fichier : il démarre le service local si nécessaire, télécharge qwen3:1.7b et vérifie le modèle.
+3. Lance DEMARRER-REVE.bat, ou ouvre PowerShell dans ce dossier puis exécute : .\DEMARRER-REVE.ps1
+4. Le navigateur s'ouvre sur 127.0.0.1, avec un port libre entre 4175 et 4185.
+
+DONNÉES
+Les comptes et conversations sont dans data/store.json après le premier lancement.
+Ne partage pas ce fichier : il contient tes données locales.
+Ne supprime pas le dossier data si tu veux garder tes conversations.
+
+PRÉREQUIS
+- Windows 10 ou plus récent.
+- Node.js 18 ou plus récent.
+- Ollama pour Windows.
+- Connexion Internet uniquement pour installer Ollama et télécharger le modèle la première fois.
+- Environ 1,4 Go pour les poids du modèle, plus la mémoire nécessaire à son exécution.
+
+WAVE n'est pas modifié.
