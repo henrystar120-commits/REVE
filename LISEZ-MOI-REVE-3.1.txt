@@ -1,0 +1,40 @@
+RÊVE 3.1 — INTERFACE BLANC CASSÉ / KAKI / GRIS TRANSLUCIDE + DÉMARRAGE RENFORCÉ
+
+CONTENU DU PATCH
+- index.html : nouvelle direction visuelle blanc cassé, kaki doux et gris translucide ; contrastes et typographie renforcés ; panneaux en verre dépoli ; polices système pour éviter une dépendance réseau externe. Le texte, le rythme et les transitions de la cinématique d'origine sont conservés.
+- server.js : diagnostic de démarrage plus clair, validation du port et de la version Node, configuration Ollama facultative via OLLAMA_URL, messages explicites si le port est occupé, délais HTTP adaptés au chat local et arrêt propre.
+- package.json : commande npm start et vérification syntaxique npm run check.
+- DEMARRER-REVE.bat : démarrage guidé du moteur local.
+- VERIFIER-REVE.bat : diagnostic de Node, du serveur, d'Ollama et du modèle.
+
+INSTALLATION
+1. Ferme l'ancienne fenêtre du serveur Rêve.
+2. Fais une copie de sauvegarde de index.html et server.js.
+3. Décompresse ce ZIP.
+4. Copie les fichiers du dossier REVE-LOCAL-MOTEUR dans ton dossier REVE-LOCAL-MOTEUR existant et accepte le remplacement de index.html et server.js.
+5. Ne supprime pas le dossier data et ne remplace pas data/store.json : il contient tes comptes, conversations et données locales.
+6. Double-clique sur DEMARRER-REVE.bat.
+7. Ouvre http://127.0.0.1:4175 dans ton navigateur.
+8. Pour contrôler le diagnostic, lance VERIFIER-REVE.bat.
+
+PRÉREQUIS
+- Node.js 18 ou supérieur (Node.js 20/22 LTS recommandé).
+- Ollama installé pour obtenir les réponses IA locales.
+- Modèle attendu par défaut : qwen3:1.7b.
+
+SI LE MOTEUR DÉMARRE MAIS L'IA NE RÉPOND PAS
+- Le serveur web Rêve peut démarrer sans Ollama, mais le chat IA exige qu'Ollama soit actif.
+- Ouvre un terminal et exécute : ollama serve
+- Dans un autre terminal, vérifie : ollama list
+- Si qwen3:1.7b manque, installe-le avec : ollama pull qwen3:1.7b
+- Relance ensuite une conversation dans Rêve.
+
+SI LE PORT 4175 EST DÉJÀ UTILISÉ
+- Ferme l'ancienne fenêtre Rêve avant de relancer.
+- Ou lance le serveur avec un autre port en définissant REVE_PORT, par exemple 4176.
+
+IMPORTANT
+- Ce correctif cible le fonctionnement LOCAL sur le PC. Il ne transforme pas le serveur local en fonction Vercel : une fonction Vercel ne peut pas joindre automatiquement Ollama installé sur ton ordinateur.
+- Les données locales existantes ne sont pas incluses dans le ZIP et ne doivent pas être remplacées.
+- Business conserve ses relevés dans le stockage local du navigateur ; ce patch ne crée pas de connexion automatique à une plateforme commerciale.
+- Aucun mot de passe ni secret n'est ajouté au projet.

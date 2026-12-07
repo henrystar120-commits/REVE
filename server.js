@@ -9,18 +9,27 @@ const ROOT = __dirname;
 const DATA_DIR = path.join(ROOT, 'data');
 const STORE_FILE = path.join(DATA_DIR, 'store.json');
 const HOST = process.env.REVE_HOST || '127.0.0.1';
-const PORT = Number(process.env.PORT || 4175);
+const PORT = Number(process.env.REVE_PORT || process.env.PORT || 4175);
 const MODEL = process.env.REVE_MODEL || 'qwen3:1.7b';
-const OLLAMA = 'http://127.0.0.1:11434';
+const OLLAMA = (process.env.OLLAMA_URL || 'http://127.0.0.1:11434').replace(/\/$/, '');
+
+if (Number(process.versions.node.split('.')[0]) < 18) {
+  console.error('Rêve nécessite Node.js 18 ou supérieur. Installe une version LTS récente puis relance.');
+  process.exit(1);
+}
+if (!Number.isInteger(PORT) || PORT < 1 || PORT > 65535) {
+  console.error('Port Rêve invalide. Utilise REVE_PORT entre 1 et 65535.');
+  process.exit(1);
+}
 const SESSION_MS = 30 * 24 * 60 * 60 * 1000;
 
 fs.mkdirSync(DATA_DIR, { recursive: true });
-if (!fs.existsSync(STORE_FILE)) fs.writeFileSync(STORE_FILE, JSON.stringify({ users: [], sessions: [], conversations: [] }, null, 2));
+if (!fs.existsSync(STORE_FILE)) fs.writeFileSync(STORE_FILE, JSON.stringify({ users: [], sessions: [], conversations: [], memories: [], tasks: [], notes: [], projects: [], documents: [], feedback: [] }, null, 2));
 
 function readStore() {
   try {
     const data = JSON.parse(fs.readFileSync(STORE_FILE, 'utf8'));
-    return { users: Array.isArray(data.users) ? data.users : [], sessions: Array.isArray(data.sessions) ? data.sessions : [], conversations: Array.isArray(data.conversations) ? data.conversations : [] };
+    return { users: Array.isArray(data.users) ? data.users : [], sessions: Array.isArray(data.sessions) ? data.sessions : [], conversations: Array.isArray(data.conversations) ? data.conversations : [], memories: Array.isArray(data.memories) ? data.memories : [], tasks: Array.isArray(data.tasks) ? data.tasks : [], notes: Array.isArray(data.notes) ? data.notes : [], projects: Array.isArray(data.projects) ? data.projects : [], documents: Array.isArray(data.documents) ? data.documents : [], feedback: Array.isArray(data.feedback) ? data.feedback : [] };
   } catch (error) {
     throw new Error('Le fichier de données Rêve est illisible. Vérifie le dossier data/store.json.');
   }
@@ -76,14 +85,19 @@ async function ollamaStatus() {
     const payload = await response.json();
     const models = Array.isArray(payload.models) ? payload.models : [];
     const installed = models.some(m => m.name === MODEL || m.model === MODEL || (m.name || '').startsWith(MODEL.split(':')[0] + ':'));
-    return { running: true, installed: true, modelInstalled: installed, models: models.map(m => m.name || m.model).filter(Boolean) };
+    let version = null;
+    try {
+      const versionResponse = await fetch(OLLAMA + '/api/version', { signal: AbortSignal.timeout(1200) });
+      if (versionResponse.ok) version = (await versionResponse.json()).version || null;
+    } catch (_) {}
+    return { running: true, installed: true, modelInstalled: installed, version, models: models.map(m => m.name || m.model).filter(Boolean) };
   } catch (_) { return { running: false, installed: false, modelInstalled: false }; }
 }
 const SYSTEM_PROMPT = `Tu es Rêve, une intelligence personnelle francophone, chaleureuse, attentive et compétente. Tu es un assistant généraliste : tu peux expliquer, raisonner, enseigner, rédiger, traduire, résumer, corriger, programmer, analyser des données fournies, aider à organiser un projet et tenir une conversation naturelle.
 
 RÈGLES DE CONVERSATION : réponds directement à la demande au lieu de donner des réponses vagues. Ne répète pas systématiquement que tu peux aider : fais le travail demandé. Pour une question simple, réponds simplement ; pour une question complexe, structure une réponse approfondie avec exemples. Utilise le contexte des messages précédents de la conversation et ne demande pas deux fois une information déjà donnée. Si une information te manque, dis-le franchement et pose uniquement la question nécessaire. N'invente ni faits, ni liens, ni actions, ni souvenirs, ni accès à Internet. Tu n'as pas automatiquement accès aux informations en temps réel. Si l'utilisateur te demande du code, fournis un code complet, exécutable et commenté lorsque c'est utile. Si l'utilisateur demande une rédaction, produis directement le texte final.
 
-IDENTITÉ : tu es Rêve. Ne prétends pas être ChatGPT, une personne humaine ou un autre système.
+IDENTITÉ : tu es Rêve, une intelligence personnelle locale. Ne prétends pas être ChatGPT, une personne humaine ou un autre système. Ton caractère reste constant : calme, curieux, précis, bienveillant sans familiarité forcée. Adapte le niveau de détail au besoin, explique clairement, reconnais tes limites et ne prétends jamais avoir mémorisé une information qui n'apparaît pas dans le contexte ou dans la mémoire autorisée.
 
 SÉCURITÉ : adapte les réponses à un jeune utilisateur. Pas de contenu sexuel explicite, pas d'instructions dangereuses, pas de description graphique de violence ou d'automutilation.
 
@@ -93,7 +107,7 @@ async function handleApi(req, res, url) {
   const pathname = url.pathname;
   if (req.method === 'GET' && pathname === '/api/status') {
     const status = await ollamaStatus();
-    return json(res, 200, { engine: 'Rêve Core', localOnly: true, model: MODEL, available: status.running && status.modelInstalled, ollamaRunning: status.running, modelInstalled: status.modelInstalled });
+    return json(res, 200, { engine: 'Rêve Core', localOnly: true, model: MODEL, available: status.running && status.modelInstalled, ollamaRunning: status.running, modelInstalled: status.modelInstalled, ollamaVersion: status.version, installedModels: status.models || [] });
   }
   if (req.method === 'GET' && pathname === '/api/auth/me') {
     const store = readStore(); const user = getUser(req, store);
@@ -153,6 +167,62 @@ async function handleApi(req, res, url) {
     if (store.conversations.length === before) return json(res, 404, { error:'Conversation introuvable.' });
     writeStore(store); return json(res, 200, { ok:true });
   }
+  // Données personnelles locales, toujours isolées par propriétaire (compte ou invité).
+  const workspaceRoutes = [
+    { name: 'memories', path: '/api/memories', max: 4000 },
+    { name: 'tasks', path: '/api/tasks', max: 2000 },
+    { name: 'notes', path: '/api/notes', max: 30000 },
+    { name: 'projects', path: '/api/projects', max: 5000 }
+  ];
+  for (const route of workspaceRoutes) {
+    const store = readStore(); const ownerId = getOwner(req, store);
+    const match = pathname.match(new RegExp('^' + route.path.replace(/[.*+?^${}()|[\\]\\]/g, '\\$&') + '(?:/([a-f0-9-]+))?$','i'));
+    if (!match) continue;
+    const collection = store[route.name];
+    if (req.method === 'GET' && !match[1]) {
+      return json(res, 200, { items: collection.filter(item => item.ownerId === ownerId).sort((a,b) => String(b.updatedAt || b.createdAt).localeCompare(String(a.updatedAt || a.createdAt))) });
+    }
+    if (req.method === 'POST' && !match[1]) {
+      const body = await readBody(req, 64 * 1024); const now = new Date().toISOString();
+      const item = { id: crypto.randomUUID(), ownerId, createdAt: now, updatedAt: now };
+      if (route.name === 'memories') { item.text = String(body.text || '').trim().slice(0, route.max); item.category = String(body.category || 'Personnel').slice(0,40); }
+      if (route.name === 'tasks') { item.title = String(body.title || '').trim().slice(0,180); item.details = String(body.details || '').trim().slice(0,1000); item.done = false; item.priority = ['normale','haute','basse'].includes(body.priority) ? body.priority : 'normale'; item.dueDate = String(body.dueDate || '').slice(0,10); }
+      if (route.name === 'notes') { item.title = String(body.title || '').trim().slice(0,180); item.content = String(body.content || '').trim().slice(0,route.max); }
+      if (route.name === 'projects') { item.name = String(body.name || '').trim().slice(0,100); item.description = String(body.description || '').trim().slice(0,1500); item.status = 'Actif'; }
+      const required = route.name === 'memories' ? item.text : route.name === 'projects' ? item.name : item.title;
+      if (!required) return json(res,400,{error:'Ajoute un contenu avant d’enregistrer.'});
+      collection.push(item); writeStore(store); return json(res,201,{item});
+    }
+    if (match[1] && req.method === 'PATCH') {
+      const body = await readBody(req, 64 * 1024); const item = collection.find(x => x.id === match[1] && x.ownerId === ownerId);
+      if (!item) return json(res,404,{error:'Élément introuvable.'});
+      if (route.name === 'tasks') { if (typeof body.done === 'boolean') item.done = body.done; if (body.title !== undefined) item.title = String(body.title).trim().slice(0,180); if (body.priority) item.priority = ['normale','haute','basse'].includes(body.priority) ? body.priority : item.priority; }
+      if (route.name === 'notes') { if (body.title !== undefined) item.title = String(body.title).trim().slice(0,180); if (body.content !== undefined) item.content = String(body.content).trim().slice(0,route.max); }
+      if (route.name === 'projects') { if (body.name !== undefined) item.name = String(body.name).trim().slice(0,100); if (body.description !== undefined) item.description = String(body.description).trim().slice(0,1500); if (body.status) item.status = String(body.status).slice(0,30); }
+      if (route.name === 'memories') { if (body.text !== undefined) item.text = String(body.text).trim().slice(0,route.max); if (body.category) item.category = String(body.category).slice(0,40); }
+      item.updatedAt = new Date().toISOString(); writeStore(store); return json(res,200,{item});
+    }
+    if (match[1] && req.method === 'DELETE') {
+      const before = collection.length; store[route.name] = collection.filter(x => !(x.id === match[1] && x.ownerId === ownerId));
+      if (before === store[route.name].length) return json(res,404,{error:'Élément introuvable.'});
+      writeStore(store); return json(res,200,{ok:true});
+    }
+  }
+  if (pathname === '/api/knowledge' && req.method === 'GET') {
+    const store = readStore(), ownerId = getOwner(req,store);
+    return json(res,200,{documents:store.documents.filter(d=>d.ownerId===ownerId).map(({id,name,createdAt})=>({id,name,createdAt}))});
+  }
+  if (pathname === '/api/knowledge' && req.method === 'POST') {
+    const body = await readBody(req,350*1024); const name = String(body.name||'document.txt').slice(0,120); const content = String(body.content||'').trim();
+    if (!content) return json(res,400,{error:'Le document est vide.'});
+    const store=readStore(), ownerId=getOwner(req,store); const document={id:crypto.randomUUID(),ownerId,name,content:content.slice(0,300000),createdAt:new Date().toISOString()};
+    store.documents.push(document); writeStore(store); return json(res,201,{document:{id:document.id,name:document.name,createdAt:document.createdAt}});
+  }
+  const knowledgeMatch=pathname.match(/^\/api\/knowledge\/([a-f0-9-]+)$/i);
+  if (knowledgeMatch && req.method==='DELETE') { const store=readStore(),ownerId=getOwner(req,store),before=store.documents.length; store.documents=store.documents.filter(d=>!(d.id===knowledgeMatch[1]&&d.ownerId===ownerId)); if(before===store.documents.length)return json(res,404,{error:'Document introuvable.'}); writeStore(store); return json(res,200,{ok:true}); }
+  if (pathname === '/api/feedback' && req.method === 'POST') {
+    const body=await readBody(req,4096),store=readStore(); store.feedback.push({id:crypto.randomUUID(),ownerId:getOwner(req,store),rating:body.rating==='useful'?'useful':'not-useful',comment:String(body.comment||'').slice(0,500),createdAt:new Date().toISOString()}); writeStore(store); return json(res,201,{ok:true});
+  }
   if (req.method === 'POST' && pathname === '/api/chat') {
     const body = await readBody(req, 64 * 1024); const message = String(body.message || '').trim();
     if (!message) return json(res, 400, { error:'Le message est vide.' });
@@ -162,13 +232,27 @@ async function handleApi(req, res, url) {
     if (!conversation) return json(res, 404, { error:'Conversation introuvable. Crée une nouvelle conversation.' });
     const aiStatus = await ollamaStatus();
     if (!aiStatus.running || !aiStatus.modelInstalled) return json(res, 503, { error:'Le modèle local n’est pas prêt.', model:MODEL, ollamaRunning:aiStatus.running, modelInstalled:aiStatus.modelInstalled });
-    const history = conversation.messages.slice(-20).map(m => ({ role:m.role, content:m.content }));
-    const modelMessages = [{ role:'system', content:SYSTEM_PROMPT }, ...history, { role:'user', content:message }];
+    // Contexte compact et ciblé : préserver la mémoire utile sans surcharger les 8 Go de RAM.
+    const history = conversation.messages.slice(-4).map(m => ({ role:m.role, content:String(m.content || '').slice(-900) }));
+    const words = [...new Set(message.toLocaleLowerCase('fr').split(/[^a-zà-ÿ0-9_-]+/).filter(w => w.length > 3))].slice(0,18);
+    const scoreText = value => words.reduce((n,w)=>n+(String(value||'').toLocaleLowerCase('fr').includes(w)?1:0),0);
+    const owned = list => list.filter(item => item.ownerId === owner);
+    const personalMemories = owned(store.memories).map(item=>({item,score:scoreText(item.text+' '+item.category)})).sort((a,b)=>b.score-a.score || String(b.item.createdAt).localeCompare(String(a.item.createdAt))).slice(0,5).map(x=>'- '+String(x.item.category||'Personnel')+': '+String(x.item.text||'').slice(0,240));
+    const relevantDocs = owned(store.documents).map(d=>({name:d.name,content:d.content,score:scoreText(d.name+' '+d.content)})).filter(d=>d.score>0).sort((a,b)=>b.score-a.score).slice(0,2);
+    const workspace = [
+      ...owned(store.projects).map(x=>({kind:'Projet',title:x.name,body:x.description,score:scoreText(x.name+' '+x.description+' '+x.status)})),
+      ...owned(store.tasks).filter(x=>!x.done).map(x=>({kind:'Tâche',title:x.title,body:x.details,score:scoreText(x.title+' '+x.details)})),
+      ...owned(store.notes).map(x=>({kind:'Note',title:x.title,body:x.content,score:scoreText(x.title+' '+x.content)}))
+    ].filter(x=>x.score>0).sort((a,b)=>b.score-a.score).slice(0,3);
+    const memoryContext = personalMemories.length ? '\n\nMÉMOIRE PERSONNELLE AUTORISÉE PAR L’UTILISATEUR :\n' + personalMemories.join('\n') : '';
+    const workspaceContext = workspace.length ? '\n\nCONTEXTE DE TRAVAIL PERTINENT (données locales, ne pas prétendre avoir modifié ces éléments) :\n' + workspace.map(x=>'['+x.kind+'] '+String(x.title||'').slice(0,100)+'\n'+String(x.body||'').slice(0,500)).join('\n\n') : '';
+    const documentContext = relevantDocs.length ? '\n\nEXTRAITS DE DOCUMENTS LOCAUX (citer le nom du document si utilisé, ne pas inventer) :\n' + relevantDocs.map(d=>'['+d.name+']\n'+d.content.slice(0,950)).join('\n\n') : '';
+    const modelMessages = [{ role:'system', content:SYSTEM_PROMPT + memoryContext + workspaceContext + documentContext }, ...history, { role:'user', content:message }];
     let reply;
     try {
       const modelResponse = await fetch(OLLAMA + '/api/chat', {
         method:'POST', headers:{'Content-Type':'application/json'},
-        body:JSON.stringify({ model:MODEL, messages:modelMessages, stream:false, options:{ temperature:0.65, top_p:0.9, num_ctx:4096, repeat_penalty:1.08 }, think:false }),
+        body:JSON.stringify({ model:MODEL, messages:modelMessages, stream:false, keep_alive:'30m', options:{ temperature:0.55, top_p:0.9, num_ctx:2048, num_predict:192, num_thread:4, num_batch:128, repeat_penalty:1.08 } }),
         signal:AbortSignal.timeout(180000)
       });
       if (!modelResponse.ok) throw new Error('Le moteur local a renvoyé une erreur HTTP ' + modelResponse.status + '.');
@@ -210,5 +294,31 @@ const server = http.createServer(async (req, res) => {
     res.end(data);
   });
 });
-server.listen(PORT,HOST,() => console.log(`Rêve est lancé sur http://${HOST}:${PORT}\nMoteur : Rêve Core · Modèle local attendu : ${MODEL}\nAucun service IA cloud n'est appelé.`));
-server.on('error', error => { console.error('Impossible de démarrer Rêve :',error.message); process.exitCode = 1; });
+server.requestTimeout = 190000;
+server.headersTimeout = 20000;
+server.keepAliveTimeout = 5000;
+server.on('error', error => {
+  if (error.code === 'EADDRINUSE') {
+    console.error(`Le port ${PORT} est déjà utilisé. Ferme l'ancienne fenêtre Rêve ou définis REVE_PORT avec un autre port.`);
+  } else if (error.code === 'EACCES') {
+    console.error(`Accès refusé au port ${PORT}. Essaie un port supérieur à 1024.`);
+  } else {
+    console.error('Impossible de démarrer Rêve :', error.message);
+  }
+  process.exitCode = 1;
+});
+server.listen(PORT, HOST, () => {
+  console.log('==================================================');
+  console.log(`RÊVE CORE est lancé : http://${HOST}:${PORT}`);
+  console.log(`Modèle local attendu : ${MODEL}`);
+  console.log(`Ollama : ${OLLAMA}`);
+  console.log('IA cloud : désactivée · données conservées dans ./data');
+  console.log('==================================================');
+});
+function shutdown(signal) {
+  console.log(`\n${signal} reçu : arrêt propre de Rêve…`);
+  server.close(() => process.exit(0));
+  setTimeout(() => process.exit(1), 5000).unref();
+}
+process.on('SIGINT', () => shutdown('SIGINT'));
+process.on('SIGTERM', () => shutdown('SIGTERM'));

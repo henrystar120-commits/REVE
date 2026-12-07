@@ -1,0 +1,14 @@
+{
+  "name": "reve-local-moteur",
+  "version": "3.1.0",
+  "private": true,
+  "description": "Rêve Core — assistant local avec Ollama",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "check": "node --check server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

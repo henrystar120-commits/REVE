@@ -3,17 +3,9 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="theme-color" content="#171322">
-    <title>Rêve — Intelligence personnelle</title>
-    <style>
-<!DOCTYPE html>
-<html lang="fr">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Rêve — Maquette</title>
     <style>
-        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600;1,700&display=swap');
+        /* Polices système : chargement immédiat, sans dépendance réseau. */
 
         * {
             margin: 0;
@@ -436,7 +428,7 @@
             .input-shell { padding:9px;gap:7px;border-radius:17px; }
             #chat-input { font-size:12px; }
             .composer-hint { display:none; }
-            .mobile-nav { position:absolute;z-index:10;bottom:0;left:0;right:0;display:grid;grid-template-columns:repeat(5,1fr);padding:8px 7px max(8px,env(safe-area-inset-bottom));border-top:1px solid rgba(255,255,255,.09);background:rgba(24,19,37,.94);backdrop-filter:blur(22px); }
+            .mobile-nav { position:absolute;z-index:10;bottom:0;left:0;right:0;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));padding:8px 4px max(8px,env(safe-area-inset-bottom));border-top:1px solid rgba(255,255,255,.09);background:rgba(24,19,37,.94);backdrop-filter:blur(22px); }
             .mobile-nav .nav-item { flex-direction:column;justify-content:center;gap:4px;padding:6px 2px;font-size:8px;text-align:center; }
             .mobile-nav .nav-item svg { width:17px;height:17px; }
             .list-content { width:calc(100% - 34px);padding:24px 0 24px; }
@@ -462,7 +454,328 @@
         }
         [hidden] { display:none !important; }
 
-    </style>
+
+
+        /* Ajustements d'affichage Rêve — sans toucher à l'introduction. */
+        #app {
+            height: 100dvh;
+            min-height: 0;
+            padding: clamp(8px, 1.2vh, 16px);
+        }
+        .app-shell { min-height: 0; }
+        .main-panel, .screen.active { min-height: 0; }
+        .chat-area {
+            flex: 1 1 auto;
+            min-height: 0;
+            padding-top: clamp(20px, 3vh, 32px);
+            padding-bottom: 14px;
+            gap: 17px;
+        }
+        .input-area {
+            flex: 0 0 auto;
+            width: min(calc(100% - 64px), 900px);
+            margin: 0 auto clamp(12px, 2vh, 20px);
+        }
+        .input-shell {
+            min-height: 68px;
+            align-items: center;
+            gap: 12px;
+            padding: 10px 12px 10px 14px;
+            border-radius: 19px;
+            background: linear-gradient(135deg, rgba(48,39,68,.96), rgba(35,29,51,.96));
+            border-color: rgba(190,168,255,.22);
+            box-shadow: 0 12px 34px rgba(0,0,0,.22), inset 0 1px 0 rgba(255,255,255,.06);
+        }
+        #chat-input {
+            min-height: 38px;
+            max-height: 120px;
+            padding: 9px 4px;
+            font-size: 14px;
+            line-height: 1.55;
+        }
+        .input-plus { width: 38px; height: 38px; flex-basis: 38px; border-radius: 13px; }
+        .send-btn { width: 40px; height: 40px; flex-basis: 40px; border-radius: 13px; }
+        .composer-hint { margin: 7px 4px 0; font-size: 9px; opacity: .82; }
+        .typing { min-height: 34px; }
+        @media (max-height: 760px) and (min-width: 681px) {
+            #app { padding: 8px; }
+            .input-area { margin-bottom: 9px; }
+            .composer-hint { display: none; }
+            .topbar { min-height: 66px; }
+            .chat-area { padding-top: 18px; padding-bottom: 8px; }
+        }
+        @media (max-width: 900px) and (min-width: 681px) {
+            .input-area { width: calc(100% - 38px); }
+        }
+        @media (max-width: 680px) {
+            #app { height: 100dvh; min-height: 0; padding: 0; }
+            .input-area { width: calc(100% - 26px); margin: 0 auto 10px; }
+            .input-shell { min-height: 60px; padding: 8px 9px; }
+            #chat-input { min-height: 36px; font-size: 13px; }
+        }
+
+
+        /* Rêve 2.0 — composants de travail, mémoire et navigation affinée */
+        .nav-symbol{width:17px;display:inline-grid;place-items:center;font-size:18px;line-height:1;color:currentColor}
+        .workspace-form{display:grid;gap:10px;padding:18px;margin:0 0 22px;border:1px solid rgba(190,168,255,.16);border-radius:18px;background:rgba(255,255,255,.035);box-shadow:0 12px 32px rgba(0,0,0,.12)}
+        .workspace-form input,.workspace-form textarea,.workspace-form select{width:100%;min-width:0;padding:12px 13px;border:1px solid rgba(255,255,255,.11);border-radius:11px;outline:0;background:rgba(255,255,255,.045);color:#f3efff;font:400 12px Inter,sans-serif}
+        .workspace-form input::placeholder,.workspace-form textarea::placeholder{color:#8c849c}
+        .workspace-form input:focus,.workspace-form textarea:focus,.workspace-form select:focus{border-color:rgba(174,145,255,.55);box-shadow:0 0 0 3px rgba(149,115,236,.08)}
+        .workspace-form textarea{min-height:92px;resize:vertical;line-height:1.6}.workspace-form select option{background:#211a30;color:#fff}
+        .form-row{display:flex;gap:9px;align-items:center}.form-row>*{flex:1}
+        .primary-action{display:inline-flex;justify-content:center;align-items:center;padding:11px 15px;border:1px solid rgba(191,169,255,.2);border-radius:11px;background:linear-gradient(130deg,#9c7beb,#7653ce);color:#fff;font:600 11px Inter,sans-serif;cursor:pointer;text-decoration:none;white-space:nowrap}
+        .primary-action:hover{filter:brightness(1.08);transform:translateY(-1px)}.file-action{position:relative;overflow:hidden}
+        .workspace-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+        .workspace-card{min-width:0;padding:16px;border:1px solid rgba(255,255,255,.09);border-radius:15px;background:rgba(255,255,255,.045)}
+        .workspace-card.is-done{opacity:.62}.workspace-card.is-done strong{text-decoration:line-through}
+        .workspace-card-top{display:flex;align-items:flex-start;justify-content:space-between;gap:9px}.workspace-card strong{color:#f1ecff;font-size:12px;line-height:1.5;overflow-wrap:anywhere}
+        .workspace-card p{margin:9px 0 13px;color:#a69db7;font-size:11px;line-height:1.7;white-space:pre-wrap;overflow-wrap:anywhere}
+        .workspace-badge{flex:0 0 auto;padding:5px 8px;border-radius:20px;background:rgba(164,133,246,.12);color:#c6b3ff;font-size:9px}
+        .workspace-actions{display:flex;flex-wrap:wrap;gap:7px}.mini-action,.quiet-action{padding:7px 10px;border:1px solid rgba(255,255,255,.11);border-radius:9px;background:rgba(157,124,239,.13);color:#d5c8ff;font:500 10px Inter,sans-serif;cursor:pointer}.quiet-action{background:transparent;color:#a49bb4}
+        .workspace-empty{grid-column:1/-1;padding:24px;border:1px dashed rgba(255,255,255,.13);border-radius:14px;color:#8e859e;font-size:11px;text-align:center}
+        .workspace-date{display:block;margin-top:6px;color:#9c8cbe;font-size:10px}
+        .knowledge-panel{margin-top:25px;padding:18px;border:1px solid rgba(255,255,255,.09);border-radius:16px;background:rgba(255,255,255,.025)}
+        .knowledge-heading{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:14px}.knowledge-heading strong{font-size:12px;color:#eee8ff}.knowledge-heading p{margin-top:5px;color:#9289a2;font-size:10px;line-height:1.6}
+        .knowledge-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 0;border-top:1px solid rgba(255,255,255,.07);color:#c9c1d8;font-size:11px}.knowledge-row span{overflow-wrap:anywhere}
+        .answer-feedback{display:flex;gap:8px;margin-top:9px}.answer-feedback button{padding:4px 7px;border:0;border-radius:7px;background:rgba(255,255,255,.045);color:#948aa7;font:500 9px Inter,sans-serif;cursor:pointer}.answer-feedback button:hover{color:#d2c3ff;background:rgba(157,124,239,.12)}
+        .input-area{width:min(calc(100% - 48px),900px);margin-bottom:clamp(10px,1.5vh,16px)}
+        .chat-area{padding-bottom:10px}.input-shell{box-shadow:0 16px 42px rgba(0,0,0,.27),0 0 0 1px rgba(179,151,255,.035),inset 0 1px 0 rgba(255,255,255,.07)}
+        @media(max-width:680px){.workspace-list{grid-template-columns:1fr}.form-row{flex-wrap:wrap}.form-row>*{flex:1 1 40%}.form-row .primary-action{flex:1 1 100%}.knowledge-heading{align-items:flex-start;flex-direction:column}.mobile-nav .nav-item{font-size:7px}.mobile-nav .nav-item svg{width:15px;height:15px}}
+
+    
+
+        /* CORRECTIF RÊVE 2.0.1 — zone de saisie toujours accessible */
+        html, body {
+            width: 100%;
+            height: 100%;
+            min-height: 0;
+            overflow: hidden;
+        }
+        #app {
+            width: 100%;
+            height: 100vh;
+            height: 100dvh;
+            min-height: 0;
+            overflow: hidden;
+        }
+        .app-shell {
+            width: 100%;
+            height: 100%;
+            min-height: 0;
+            grid-template-rows: minmax(0, 1fr);
+            overflow: hidden;
+        }
+        .main-panel {
+            height: 100%;
+            min-height: 0;
+            overflow: hidden;
+        }
+        .screen#screen-chat {
+            flex: 1 1 0%;
+            height: 0;
+            min-height: 0;
+            overflow: hidden;
+        }
+        #screen-chat .chat-area {
+            flex: 1 1 0%;
+            min-height: 0;
+            overflow-y: auto;
+            overscroll-behavior: contain;
+        }
+        #screen-chat .input-area {
+            position: relative;
+            z-index: 5;
+            flex: 0 0 auto;
+            width: min(calc(100% - 64px), 900px);
+            max-width: 900px;
+            margin: 0 auto 14px;
+            padding: 8px 0 0;
+            background: linear-gradient(180deg, rgba(23,19,34,0), rgba(23,19,34,.96) 24%);
+        }
+        #screen-chat .input-shell {
+            min-height: 66px;
+            align-items: center;
+        }
+        #screen-chat #chat-input {
+            min-height: 40px;
+            max-height: 112px;
+            overflow-y: auto;
+        }
+        #screen-chat .composer-hint {
+            margin-top: 5px;
+        }
+        @media (max-height: 760px) and (min-width: 681px) {
+            #screen-chat .input-area { margin-bottom: 8px; padding-top: 4px; }
+            #screen-chat .input-shell { min-height: 58px; }
+            #screen-chat #chat-input { min-height: 34px; }
+            #screen-chat .composer-hint { display: none; }
+        }
+        @media (max-width: 680px) {
+            #app { height: 100dvh; min-height: 0; padding: 0; }
+            .app-shell { height: 100%; }
+            .main-panel { padding-bottom: 68px; }
+            .screen#screen-chat { height: 0; }
+            #screen-chat .input-area {
+                width: calc(100% - 26px);
+                margin: 0 auto 10px;
+                padding-top: 5px;
+            }
+            #screen-chat .input-shell { min-height: 60px; }
+        }
+
+
+        /* RÊVE 2.1 — layout stable : la conversation défile, le compositeur reste ancré */
+        html, body { width:100%; height:100%; min-height:0; overflow:hidden; }
+        #app { width:100%; height:100vh; height:100dvh; min-height:0; padding:clamp(8px,1.1vh,14px); overflow:hidden; }
+        .app-shell { width:100%; height:100%; min-height:0; grid-template-rows:minmax(0,1fr); overflow:hidden; }
+        .main-panel { display:flex; flex-direction:column; height:100%; min-height:0; padding:0; overflow:hidden; }
+        .topbar { flex:0 0 auto; }
+        .screen { display:none; flex:1 1 0; min-height:0; height:auto; flex-direction:column; overflow:hidden; }
+        .screen.active { display:flex; }
+        #screen-chat { flex:1 1 0; min-height:0; height:auto; overflow:hidden; }
+        #screen-chat .chat-area { flex:1 1 0; min-height:0; height:auto; overflow-x:hidden; overflow-y:auto; overscroll-behavior:contain; padding:clamp(18px,2.6vh,30px) max(6%,calc((100% - 820px)/2)) 18px; }
+        #screen-chat .input-area { position:relative; z-index:5; flex:0 0 auto; width:min(calc(100% - 52px),900px); max-width:900px; margin:0 auto clamp(10px,1.4vh,16px); padding:0; background:transparent; }
+        #screen-chat .input-shell { min-height:64px; display:flex; align-items:center; gap:11px; padding:10px 12px 10px 14px; border-radius:21px; border:1px solid rgba(190,168,255,.25); background:linear-gradient(135deg,rgba(49,40,70,.97),rgba(31,26,46,.97)); box-shadow:0 16px 42px rgba(0,0,0,.28),0 0 0 1px rgba(179,151,255,.035),inset 0 1px 0 rgba(255,255,255,.07); backdrop-filter:blur(24px); }
+        #screen-chat .input-shell:focus-within { border-color:rgba(190,164,255,.58); box-shadow:0 0 0 4px rgba(149,115,236,.10),0 16px 42px rgba(0,0,0,.28); }
+        #screen-chat #chat-input { min-height:38px; max-height:112px; overflow-y:auto; padding:8px 4px; font-size:14px; }
+        #screen-chat .input-plus { width:38px; height:38px; flex-basis:38px; border-radius:13px; }
+        #screen-chat .send-btn { width:40px; height:40px; flex-basis:40px; border-radius:14px; }
+        #screen-chat .composer-hint { margin:6px 4px 0; font-size:9px; }
+        .list-content { min-height:0; }
+        @media (max-height:760px) and (min-width:681px) {
+          #app { padding:7px; }
+          .topbar { min-height:62px; padding-top:10px; padding-bottom:10px; }
+          #screen-chat .chat-area { padding-top:14px; padding-bottom:8px; }
+          #screen-chat .input-area { margin-bottom:7px; }
+          #screen-chat .input-shell { min-height:56px; }
+          #screen-chat #chat-input { min-height:32px; }
+          #screen-chat .composer-hint { display:none; }
+        }
+        @media (max-width:680px) {
+          #app { height:100vh; height:100dvh; min-height:0; padding:0; }
+          .app-shell { height:100%; grid-template-columns:minmax(0,1fr); border:0; border-radius:0; }
+          .sidebar { display:none; }
+          .main-panel { height:100%; min-height:0; padding:0 0 66px; }
+          .topbar { min-height:60px; padding:10px 15px; }
+          #screen-chat { height:auto; min-height:0; }
+          #screen-chat .chat-area { padding:18px 15px 12px; }
+          #screen-chat .input-area { width:calc(100% - 24px); margin:0 auto 8px; }
+          #screen-chat .input-shell { min-height:58px; padding:8px 9px; gap:7px; border-radius:18px; }
+          #screen-chat #chat-input { min-height:36px; max-height:100px; font-size:13px; }
+          #screen-chat .input-plus { width:35px; height:35px; flex-basis:35px; }
+          #screen-chat .send-btn { width:38px; height:38px; flex-basis:38px; }
+          #screen-chat .composer-hint { display:none; }
+          .mobile-nav { position:absolute; z-index:20; bottom:0; left:0; right:0; }
+          .message { max-width:94%; }
+        }
+        @media (max-width:380px) {
+          #screen-chat .input-area { width:calc(100% - 16px); }
+          #screen-chat .input-shell { gap:5px; padding:7px; }
+          .mobile-nav .nav-item { font-size:7px; }
+        }
+
+    
+        /* RÊVE 3.0 — interface claire, verre translucide et typographie affirmée.
+           L'écran d'introduction cinématique d'origine reste volontairement intact. */
+        :root{--ink:#17191f;--ink-soft:#687080;--violet:#6476e8;--violet-bright:#8392ff;--violet-dark:#4659c7;--panel:rgba(255,255,255,.72);--panel-soft:rgba(255,255,255,.42);--line:rgba(30,40,60,.10);--white:#17191f}
+        #app{background:radial-gradient(ellipse at 8% 4%,rgba(218,226,255,.75),transparent 34%),radial-gradient(ellipse at 95% 92%,rgba(224,231,255,.65),transparent 34%),#f7f8fb}
+        .app-shell{background:rgba(255,255,255,.48);border:1px solid rgba(255,255,255,.88);box-shadow:0 28px 90px rgba(37,49,80,.12);backdrop-filter:blur(34px);-webkit-backdrop-filter:blur(34px)}
+        .sidebar{background:rgba(255,255,255,.47);border-right:1px solid rgba(40,50,70,.08);backdrop-filter:blur(26px)}
+        .brand-name{color:#171a22;font-weight:800}.brand-name span{color:#6377e8}.brand-caption{color:#7d8492;font-weight:650}
+        .new-chat-btn{background:rgba(255,255,255,.62);border:1px solid rgba(80,95,140,.17);color:#28314b;box-shadow:0 7px 22px rgba(50,65,105,.08);font-weight:750}
+        .new-chat-btn:hover{background:rgba(255,255,255,.88)}
+        .side-label,.topbar-kicker{color:#8991a1;font-weight:800}.nav-item{color:#596171;font-weight:650}.nav-item:hover{background:rgba(105,125,210,.09);color:#34436e}.nav-item.active{background:rgba(103,123,224,.13);color:#465bc0;font-weight:800}
+        .recent-item{color:#687080;font-weight:550}.account-name{color:#202635;font-weight:800}.account-state{color:#858d9b}
+        .main-panel{background:rgba(250,251,253,.70);color:#171b25}.main-panel:before{background:radial-gradient(ellipse at 50% -15%,rgba(180,194,255,.19),transparent 44%)}
+        .topbar{background:rgba(255,255,255,.56);border-bottom:1px solid rgba(30,40,60,.08)}.topbar-title{color:#171b25;font-weight:800}.ai-status{background:rgba(255,255,255,.62);border-color:rgba(40,50,70,.10);color:#596273;font-weight:650}.top-icon{background:rgba(255,255,255,.62);color:#4c5874;border-color:rgba(40,50,70,.12)}
+        .empty-eyebrow{color:#6477d9;font-weight:800}.empty-state h1{color:#171b25;font-weight:800}.empty-state p{color:#70798a;font-weight:500}.suggestion{background:rgba(255,255,255,.66);border-color:rgba(50,65,100,.10);box-shadow:0 8px 24px rgba(35,48,80,.045)}.suggestion strong{color:#202636;font-weight:800}.suggestion small{color:#7c8493}
+        .input-area{background:transparent}.input-shell{background:rgba(255,255,255,.80);border:1px solid rgba(55,70,110,.15);box-shadow:0 12px 35px rgba(35,48,80,.10);backdrop-filter:blur(24px)}#chat-input{color:#202636;font-weight:550}#chat-input::placeholder{color:#9299a7}.input-plus{color:#66718a}.send-btn{background:#667be5;color:white;box-shadow:0 5px 14px rgba(91,112,220,.22)}.composer-hint{color:#9299a7}
+        .message-content{background:rgba(255,255,255,.82);border:1px solid rgba(50,65,100,.09);color:#30394b;font-weight:500;box-shadow:0 5px 18px rgba(30,40,70,.035)}.message.user .message-content{background:linear-gradient(135deg,#7185ed,#5369d4);color:white}.message-avatar{background:linear-gradient(145deg,#9baaff,#6278e3)}.message.user .message-avatar{background:rgba(100,120,220,.12);color:#5368c8}.message-label{color:#6276d7;font-weight:800}
+        .page-intro .eyebrow{color:#6679dc;font-weight:850}.page-intro h2{color:#1c2230;font-weight:850}.page-intro p{color:#727b8b;font-weight:500}
+        .workspace-form,.workspace-card,.business-chart-card,.school-card,.profile-card,.settings-item{background:rgba(255,255,255,.72);border:1px solid rgba(45,58,90,.10);box-shadow:0 8px 28px rgba(30,43,75,.045);backdrop-filter:blur(18px)}
+        .workspace-form input,.workspace-form textarea,.workspace-form select{background:rgba(255,255,255,.78);border-color:rgba(55,70,110,.15);color:#202738;font-weight:550}.workspace-form input::placeholder,.workspace-form textarea::placeholder{color:#9299a7}.workspace-form select option{background:#fff;color:#202738}
+        .workspace-card strong,.settings-item,.profile-name{color:#202738;font-weight:800}.workspace-card p,.profile-sub{color:#727b8b}.workspace-badge{background:rgba(100,120,220,.10);color:#5268c9;font-weight:750}.mini-action,.quiet-action{background:rgba(105,125,220,.09);border-color:rgba(75,95,170,.14);color:#5265bd;font-weight:750}.quiet-action{background:rgba(255,255,255,.55);color:#667084}.workspace-empty{color:#8991a0;border-color:rgba(55,70,110,.18)}
+        .attach-menu{background:rgba(255,255,255,.91);border-color:rgba(50,65,100,.12);box-shadow:0 18px 45px rgba(30,40,70,.14);backdrop-filter:blur(22px)}.attach-menu button{color:#30394b;font-weight:650}.attach-menu button:hover{background:rgba(100,120,220,.09)}
+        .mobile-nav{background:rgba(255,255,255,.90);border-top:1px solid rgba(40,50,70,.10)}.toast{background:rgba(255,255,255,.94);color:#273149;border-color:rgba(50,65,100,.12)}
+        .mode-switch{border:1px solid rgba(60,75,120,.15);border-radius:22px;padding:9px 13px;background:rgba(255,255,255,.70);color:#5365bd;font:750 10px Inter,sans-serif;cursor:pointer}.mode-switch:hover{background:white}
+        .mode-picker{position:fixed;z-index:450;inset:0;display:grid;place-items:center;padding:28px;background:radial-gradient(ellipse at 12% 5%,rgba(220,228,255,.85),transparent 36%),radial-gradient(ellipse at 90% 90%,rgba(229,234,255,.82),transparent 36%),rgba(247,248,251,.97);overflow:auto}.mode-picker[hidden]{display:none!important}.mode-picker-inner{width:min(1060px,100%);margin:auto;text-align:center}.mode-brand{display:flex;justify-content:center;align-items:center;gap:10px;margin-bottom:42px;color:#1d2433;font-size:23px;font-weight:850;letter-spacing:-1px}.mode-brand>span:last-child>span{color:#687ce2}.mode-eyebrow{color:#7181d6;font-size:10px;font-weight:850;letter-spacing:2px}.mode-picker h1{margin:12px 0;color:#1a2030;font-size:clamp(29px,4vw,43px);font-weight:850;letter-spacing:-1.8px}.mode-picker-inner>p{color:#747e90;font-size:14px;line-height:1.7}.mode-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:38px;text-align:left}.mode-card{min-height:260px;padding:25px;border:1px solid rgba(50,65,110,.11);border-radius:25px;background:rgba(255,255,255,.66);box-shadow:0 18px 45px rgba(40,52,90,.07);backdrop-filter:blur(22px);color:#202638;text-align:left;cursor:pointer;transition:transform .22s,box-shadow .22s,border-color .22s}.mode-card:hover{transform:translateY(-5px);border-color:rgba(100,120,220,.32);box-shadow:0 24px 55px rgba(40,52,90,.12)}.mode-icon{width:46px;height:46px;display:grid;place-items:center;margin-bottom:24px;border-radius:15px;background:rgba(105,125,225,.12);color:#596ed0;font-size:22px}.mode-card strong{display:block;font-size:20px;font-weight:850;letter-spacing:-.5px}.mode-card small{display:block;min-height:58px;margin-top:10px;color:#747e90;font-size:12px;line-height:1.7}.mode-cta{display:flex;justify-content:space-between;align-items:center;margin-top:18px;padding-top:15px;border-top:1px solid rgba(40,55,90,.09);color:#5c70d0;font-size:11px;font-weight:800}.mode-cta b{font-size:18px}.mode-picker-foot{margin-top:28px;color:#9299a7;font-size:10px}
+        .business-content{max-width:1000px}.business-form .form-row{display:flex;gap:10px}.business-form .form-row>*{flex:1;min-width:0}.business-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:18px 0}.business-stat{padding:17px;border:1px solid rgba(45,58,90,.10);border-radius:16px;background:rgba(255,255,255,.76)}.business-stat span{display:block;color:#7d8798;font-size:10px;font-weight:700}.business-stat strong{display:block;margin-top:7px;color:#202738;font-size:21px;font-weight:850}.business-chart-card{padding:19px;border-radius:18px}.business-chart-head{display:flex;justify-content:space-between;gap:10px;align-items:center}.business-chart-head strong{color:#202738;font-size:13px;font-weight:850}.business-chart-head p{margin-top:5px;color:#858e9c;font-size:10px}.business-chart{min-height:180px;padding-top:14px;overflow:hidden}.business-chart svg{width:100%;height:190px;overflow:visible}.business-actions{display:flex;gap:10px;flex-wrap:wrap;margin:17px 0}.business-actions>*{min-height:40px}.school-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:20px 0}.school-card{padding:20px;border-radius:17px;text-align:left;cursor:pointer;color:#202738}.school-card:hover{border-color:rgba(100,120,220,.3);transform:translateY(-2px)}.school-card span{display:block;margin-bottom:18px;color:#7182dc;font-size:11px;font-weight:850}.school-card strong{display:block;font-size:14px;font-weight:850}.school-card small{display:block;margin-top:7px;color:#818a99;font-size:10px}.auth-screen{background:#f7f8fb}.auth-visual{background:radial-gradient(ellipse at 48% 43%,rgba(198,210,255,.95),transparent 37%),linear-gradient(145deg,#596fce,#8293e8 49%,#c1ccff)}.auth-overline{color:#6478d7}.auth-submit{background:linear-gradient(110deg,#7185e7,#5369cf)}
+        @media(max-width:760px){.mode-cards{grid-template-columns:1fr;gap:11px}.mode-card{min-height:0;padding:18px}.mode-icon{margin-bottom:12px}.mode-card small{min-height:0}.mode-picker{padding:22px 16px}.mode-brand{margin-bottom:25px}.mode-picker h1{font-size:29px}.business-form .form-row{flex-wrap:wrap}.business-form .form-row>*{flex:1 1 100%}.business-stats{gap:7px}.business-stat{padding:12px}.business-stat strong{font-size:16px}.school-grid{grid-template-columns:1fr}.mode-switch{padding:7px 9px;font-size:9px}.topbar-actions{gap:6px}.mobile-nav{grid-template-columns:repeat(9,minmax(0,1fr))}.mobile-nav .nav-item{font-size:7px}}
+
+
+        /* RÊVE 3.1 — blanc cassé, kaki doux et verre gris translucide.
+           La cinématique garde ses textes, son rythme et ses transitions. */
+        :root {
+          --reve-paper:#f7f6f2;
+          --reve-white:#fffefa;
+          --reve-khaki:#8a826d;
+          --reve-khaki-dark:#625c4d;
+          --reve-ink:#24241f;
+          --reve-muted:#77766f;
+          --reve-line:rgba(73,72,64,.13);
+          --reve-glass:rgba(255,255,255,.66);
+          --reve-glass-gray:rgba(115,115,108,.075);
+          --reve-shadow:0 18px 55px rgba(51,49,40,.075);
+        }
+        html,body{background:var(--reve-paper);color:var(--reve-ink);font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text","Segoe UI",sans-serif;letter-spacing:-.01em}
+        body{-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+        #welcome{background:linear-gradient(145deg,#fbfaf7 0%,#f0eee7 100%)}
+        .welcome-hello,.welcome-bienvenue{font-family:Georgia,"Times New Roman",serif;color:#292820;font-weight:700}
+        .welcome-text{font-family:Georgia,"Times New Roman",serif;color:rgba(44,43,36,.62)}
+        .welcome-btn{background:rgba(255,255,255,.72);border:1px solid rgba(90,84,67,.18);color:#3f3b30;box-shadow:0 8px 25px rgba(48,46,38,.07);font-weight:750}
+        #app{background:radial-gradient(ellipse at 7% 0%,rgba(220,216,201,.42),transparent 36%),radial-gradient(ellipse at 100% 100%,rgba(226,225,218,.56),transparent 36%),#f6f5f0}
+        .app-shell{background:rgba(255,255,255,.58);border:1px solid rgba(255,255,255,.88);box-shadow:var(--reve-shadow);backdrop-filter:blur(30px);-webkit-backdrop-filter:blur(30px)}
+        .sidebar{background:rgba(245,244,239,.72);border-right:1px solid var(--reve-line);backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px)}
+        .brand-name,.account-name,.topbar-title,.empty-state h1,.page-intro h2{color:var(--reve-ink);font-weight:850;letter-spacing:-.035em}
+        .brand-name span{color:var(--reve-khaki-dark)}
+        .brand-caption,.side-label,.topbar-kicker,.account-state,.recent-item{color:#858278;font-weight:650}
+        .new-chat-btn{background:rgba(255,255,255,.78);border:1px solid var(--reve-line);color:#484538;box-shadow:0 5px 16px rgba(45,43,36,.045);font-weight:750}
+        .new-chat-btn:hover,.top-icon:hover{background:#fff}
+        .nav-item{color:#656359;font-weight:650}
+        .nav-item:hover{background:rgba(139,130,109,.10);color:#454235}
+        .nav-item.active{background:rgba(139,130,109,.15);color:#514b3d;font-weight:800}
+        .main-panel{background:rgba(250,249,246,.70);color:var(--reve-ink)}
+        .main-panel:before{background:radial-gradient(ellipse at 50% -15%,rgba(203,198,180,.18),transparent 45%)}
+        .topbar{background:rgba(255,255,255,.56);border-bottom:1px solid var(--reve-line);backdrop-filter:blur(18px)}
+        .ai-status,.top-icon{background:rgba(255,255,255,.68);border:1px solid var(--reve-line);color:#656154}
+        .ai-status.ready{color:#4d6b55;border-color:rgba(74,117,83,.2);background:rgba(225,239,225,.62)}
+        .empty-eyebrow,.message-label,.page-intro .eyebrow{color:var(--reve-khaki-dark);font-weight:850;letter-spacing:.08em}
+        .empty-state p,.page-intro p,.suggestion small{color:var(--reve-muted)}
+        .suggestion,.workspace-form,.workspace-card,.business-chart-card,.school-card,.profile-card,.settings-item{background:var(--reve-glass);border:1px solid var(--reve-line);box-shadow:0 9px 28px rgba(51,49,40,.045);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px)}
+        .suggestion strong,.workspace-card strong,.settings-item,.profile-name{color:#333127;font-weight:800}
+        .suggestion:hover,.school-card:hover{border-color:rgba(123,113,88,.35);transform:translateY(-2px)}
+        .input-shell{background:rgba(255,255,255,.82);border:1px solid rgba(85,80,65,.17);box-shadow:0 12px 34px rgba(50,48,40,.09);backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px)}
+        #chat-input{color:#28271f;font-weight:600}#chat-input::placeholder{color:#99968c}
+        .input-plus{color:#77715f}.send-btn{background:linear-gradient(145deg,#89816d,#6c6655);color:#fff;box-shadow:0 6px 16px rgba(85,78,61,.20)}
+        .message-content{background:rgba(255,255,255,.82);border:1px solid var(--reve-line);color:#37362f;box-shadow:0 5px 18px rgba(45,43,36,.035)}
+        .message.user .message-content{background:linear-gradient(145deg,#8e8774,#6e6858);border-color:transparent;color:#fff}
+        .message-avatar{background:linear-gradient(145deg,#c9c3b2,#89816d);color:#fff}.message.user .message-avatar{background:rgba(139,130,109,.16);color:#625c4d}
+        .workspace-form input,.workspace-form textarea,.workspace-form select{background:rgba(255,255,255,.78);border:1px solid rgba(82,78,65,.17);color:#302f28;font-weight:600}
+        .workspace-form input:focus,.workspace-form textarea:focus,.workspace-form select:focus,#chat-input:focus{outline:none;border-color:rgba(119,110,86,.52);box-shadow:0 0 0 3px rgba(139,130,109,.12)}
+        .workspace-form input::placeholder,.workspace-form textarea::placeholder{color:#99968c}
+        .workspace-badge{background:rgba(139,130,109,.12);color:#625c4d;font-weight:750}
+        .mini-action,.quiet-action,.mode-switch{background:rgba(139,130,109,.10);border:1px solid rgba(105,98,79,.15);color:#5b5546;font-weight:750}
+        .primary-action,.auth-submit{background:linear-gradient(145deg,#89816d,#6a6454);color:#fff;border:1px solid rgba(65,60,48,.08);font-weight:800;box-shadow:0 7px 18px rgba(79,73,58,.16)}
+        .attach-menu{background:rgba(250,249,245,.96);border:1px solid var(--reve-line);box-shadow:0 18px 45px rgba(45,43,36,.13);backdrop-filter:blur(24px)}
+        .attach-menu button{color:#454337}.attach-menu button:hover{background:rgba(139,130,109,.10)}
+        .mobile-nav{background:rgba(250,249,245,.93);border-top:1px solid var(--reve-line);backdrop-filter:blur(24px)}
+        .toast{background:rgba(255,255,255,.96);color:#37362e;border:1px solid var(--reve-line);box-shadow:0 12px 32px rgba(40,38,31,.10)}
+        .mode-picker{background:radial-gradient(ellipse at 10% 0%,rgba(224,220,207,.65),transparent 38%),radial-gradient(ellipse at 100% 100%,rgba(232,230,221,.7),transparent 38%),rgba(247,246,242,.98)}
+        .mode-brand,.mode-picker h1{color:#292820}.mode-brand>span:last-child>span{color:var(--reve-khaki-dark)}
+        .mode-eyebrow{color:#77705d}.mode-picker-inner>p,.mode-picker-foot{color:#77766f}
+        .mode-card{background:rgba(255,255,255,.68);border:1px solid rgba(83,78,64,.14);box-shadow:0 16px 40px rgba(52,49,39,.065);backdrop-filter:blur(24px);color:#302f28}
+        .mode-card:hover{border-color:rgba(123,113,88,.38);box-shadow:0 22px 48px rgba(52,49,39,.11)}
+        .mode-icon{background:rgba(139,130,109,.13);color:#625c4d}.mode-card small{color:#77766f}.mode-cta{color:#625c4d;border-color:var(--reve-line)}
+        .business-stat{background:rgba(255,255,255,.76);border:1px solid var(--reve-line)}.business-stat span,.business-chart-head p{color:#817e73}.business-stat strong,.business-chart-head strong{color:#333127}
+        .business-chart-card{border-radius:20px}.school-card{color:#333127}.school-card span{color:#746d59}
+        .auth-screen{background:linear-gradient(145deg,#f8f7f2,#eeece4)}
+        .auth-visual{background:radial-gradient(ellipse at 50% 40%,rgba(255,255,255,.78),transparent 36%),linear-gradient(145deg,#b9b29e,#817a68 58%,#d6d1c4)}
+        .auth-overline{color:#6a6453}
+        button,input,textarea,select{font-family:inherit}
+        button:focus-visible,a:focus-visible{outline:3px solid rgba(119,110,86,.38);outline-offset:2px}
+        @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+
+</style>
 </head>
 <body>
 
@@ -476,6 +789,21 @@
         </div>
     </div>
 
+
+    <section class="mode-picker" id="mode-picker" hidden aria-label="Choisir un espace Rêve">
+      <div class="mode-picker-inner">
+        <div class="mode-brand"><span class="brand-orb"></span><span>Rêve<span>.</span></span></div>
+        <div class="mode-eyebrow">TON INTELLIGENCE, TON UNIVERS</div>
+        <h1>Que veux-tu faire aujourd’hui ?</h1>
+        <p>Choisis l’espace adapté à ton objectif. Tu pourras en changer à tout moment.</p>
+        <div class="mode-cards">
+          <button class="mode-card" onclick="chooseMode('reve')"><span class="mode-icon">✧</span><strong>Rêve</strong><small>Réfléchir, créer, organiser ses idées et discuter avec ton IA personnelle.</small><span class="mode-cta">Entrer dans Rêve <b>→</b></span></button>
+          <button class="mode-card" onclick="chooseMode('business')"><span class="mode-icon">↗</span><strong>Rêve Business</strong><small>Conseils, suivi d’activité, indicateurs et courbes d’évolution de ton business.</small><span class="mode-cta">Piloter mon activité <b>→</b></span></button>
+          <button class="mode-card" onclick="chooseMode('school')"><span class="mode-icon">▤</span><strong>Rêve School</strong><small>Comprendre les cours, réviser, s’entraîner et recevoir des conseils scolaires.</small><span class="mode-cta">Progresser à l’école <b>→</b></span></button>
+        </div>
+        <div class="mode-picker-foot">Tes données restent enregistrées localement sur cet appareil.</div>
+      </div>
+    </section>
 
     <!-- ========== APP ========== -->
     <div id="app">
@@ -492,8 +820,12 @@
           <div class="side-label">Espace</div>
           <nav class="side-nav">
             <button class="nav-item active" onclick="switchScreen('chat')" data-screen="chat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M20 11.5a7.5 7.5 0 0 1-7.5 7.5H5l-1 2v-5.5A7.5 7.5 0 1 1 20 11.5Z"/></svg>Conversation</button>
+            <button class="nav-item" onclick="switchScreen('business')" data-screen="business"><span class="nav-symbol">↗</span>Rêve Business</button>
+            <button class="nav-item" onclick="switchScreen('school')" data-screen="school"><span class="nav-symbol">▤</span>Rêve School</button>
             <button class="nav-item" onclick="switchScreen('tasks')" data-screen="tasks"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M9 6h11M9 12h11M9 18h11"/><path d="m3 6 1.3 1.3L6.5 5M3 12l1.3 1.3L6.5 11M3 18l1.3 1.3L6.5 17"/></svg>Tâches</button>
             <button class="nav-item" onclick="switchScreen('notes')" data-screen="notes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M6 3h9l4 4v14H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Z"/><path d="M14 3v5h5M8 13h8M8 17h6"/></svg>Notes</button>
+            <button class="nav-item" onclick="switchScreen('projects')" data-screen="projects"><span class="nav-symbol">◇</span>Projets</button>
+            <button class="nav-item" onclick="switchScreen('memory')" data-screen="memory"><span class="nav-symbol">✧</span>Mémoire</button>
             <button class="nav-item" onclick="switchScreen('history')" data-screen="history"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Historique</button>
           </nav>
           <div class="side-label">Conversations récentes</div>
@@ -512,6 +844,7 @@
           <header class="topbar">
             <div><div class="topbar-kicker">TON ESPACE DE RÉFLEXION</div><div class="topbar-title" id="screen-heading">Conversation</div></div>
             <div class="topbar-actions">
+              <button class="mode-switch" onclick="showModePicker()">Changer d’espace</button>
               <div class="ai-status" id="ai-status"><span class="ai-status-dot"></span><span id="ai-status-label">Moteur local en attente</span></div>
               <button class="top-icon" onclick="createNewConversation()" title="Nouvelle conversation"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 5v14M5 12h14"/></svg></button>
             </div>
@@ -548,31 +881,59 @@
           </section>
 
           <section class="screen" id="screen-tasks">
-            <div class="list-content">
-              <div class="page-intro"><div class="eyebrow">ESPACE PERSONNEL</div><h2>Tâches</h2><p>Un espace simple pour garder le fil de ce que tu veux accomplir.</p></div>
-              <div class="section-label">Aujourd’hui</div>
-              <div class="card-grid">
-                <div class="card"><div class="task-row"><div class="checkbox" onclick="this.classList.toggle('checked')"></div><div class="task-text"><div class="card-title">Finaliser une idée importante</div><div class="card-sub">À organiser</div></div><div class="priority high"></div></div></div>
-                <div class="card"><div class="task-row"><div class="checkbox" onclick="this.classList.toggle('checked')"></div><div class="task-text"><div class="card-title">Préparer les prochaines étapes</div><div class="card-sub">Priorité normale</div></div><div class="priority"></div></div></div>
-              </div>
-              <div class="section-label">À venir</div>
-              <div class="card-grid"><div class="card"><div class="task-row"><div class="checkbox" onclick="this.classList.toggle('checked')"></div><div class="task-text"><div class="card-title">Revoir les objectifs de la semaine</div><div class="card-sub">À planifier</div></div><div class="priority"></div></div></div></div>
+            <div class="list-content"><div class="page-intro"><div class="eyebrow">ESPACE PERSONNEL</div><h2>Tâches</h2><p>Organise tes priorités et suis leur avancement.</p></div>
+              <form class="workspace-form" onsubmit="createTask(event)"><input id="task-title" maxlength="180" required placeholder="Quelle est la prochaine tâche ?"><input id="task-details" maxlength="1000" placeholder="Détail (facultatif)"><div class="form-row"><select id="task-priority"><option value="normale">Priorité normale</option><option value="haute">Priorité haute</option><option value="basse">Priorité basse</option></select><input id="task-date" type="date"><button class="primary-action" type="submit">Ajouter la tâche</button></div></form>
+              <div class="workspace-list" id="tasks-list"><div class="workspace-empty">Tes tâches apparaîtront ici.</div></div>
             </div>
           </section>
-
           <section class="screen" id="screen-notes">
-            <div class="list-content">
-              <div class="page-intro"><div class="eyebrow">ESPACE PERSONNEL</div><h2>Notes</h2><p>Rassemble ici les idées que tu ne veux pas perdre.</p></div>
-              <div class="card-grid">
-                <div class="card note-card"><div class="note-top"><span class="note-mark">✦</span><span class="note-date">À garder</span></div><div class="card-title">Idées à explorer</div><div class="card-sub">Les premières pensées, les pistes et les projets à développer.</div></div>
-                <div class="card note-card"><div class="note-top"><span class="note-mark">✎</span><span class="note-date">Personnel</span></div><div class="card-title">Réflexions</div><div class="card-sub">Un endroit pour prendre du recul et organiser ses idées.</div></div>
-                <div class="card note-card"><div class="note-top"><span class="note-mark">⌁</span><span class="note-date">Inspiration</span></div><div class="card-title">Direction artistique</div><div class="card-sub">Lumière violette, profondeur, finesse et fluidité.</div></div>
-              </div>
+            <div class="list-content"><div class="page-intro"><div class="eyebrow">ESPACE PERSONNEL</div><h2>Notes</h2><p>Conserve tes idées et retrouve-les quand tu en as besoin.</p></div>
+              <form class="workspace-form" onsubmit="createNote(event)"><input id="note-title" maxlength="180" required placeholder="Titre de la note"><textarea id="note-content" maxlength="30000" required placeholder="Écris ton idée, tes informations ou tes réflexions…"></textarea><button class="primary-action" type="submit">Enregistrer la note</button></form>
+              <div class="workspace-list" id="notes-list"><div class="workspace-empty">Tes notes apparaîtront ici.</div></div>
             </div>
           </section>
-
+          <section class="screen" id="screen-projects">
+            <div class="list-content"><div class="page-intro"><div class="eyebrow">ESPACE DE CRÉATION</div><h2>Projets</h2><p>Regroupe tes objectifs et garde une vue claire sur chaque projet.</p></div>
+              <form class="workspace-form" onsubmit="createProject(event)"><input id="project-name" maxlength="100" required placeholder="Nom du projet"><textarea id="project-description" maxlength="1500" placeholder="Description et objectif du projet"></textarea><button class="primary-action" type="submit">Créer le projet</button></form>
+              <div class="workspace-list" id="projects-list"><div class="workspace-empty">Tes projets apparaîtront ici.</div></div>
+            </div>
+          </section>
+          <section class="screen" id="screen-memory">
+            <div class="list-content"><div class="page-intro"><div class="eyebrow">MÉMOIRE CONTRÔLABLE</div><h2>Mémoire de Rêve</h2><p>Ajoute uniquement les informations que tu souhaites que Rêve réutilise. Tu peux les modifier ou les supprimer à tout moment.</p></div>
+              <form class="workspace-form" onsubmit="saveMemory(event)"><input id="memory-category" maxlength="40" placeholder="Catégorie (ex. Préférence, Projet)" value="Personnel"><textarea id="memory-text" maxlength="4000" required placeholder="Que souhaites-tu que Rêve retienne ?"></textarea><button class="primary-action" type="submit">Enregistrer dans ma mémoire</button></form>
+              <div class="workspace-list" id="memory-list"><div class="workspace-empty">Aucun souvenir enregistré.</div></div>
+              <div class="knowledge-panel"><div class="knowledge-heading"><div><strong>Documents de référence</strong><p>Ajoute des fichiers texte pour permettre à Rêve d'en retrouver des passages localement.</p></div><label class="primary-action file-action">Ajouter un document<input type="file" accept=".txt,.md,.csv,.json" onchange="saveKnowledgeFile(this)" hidden></label></div><div id="knowledge-list" class="workspace-list"></div></div>
+            </div>
+          </section>
           <section class="screen" id="screen-history">
             <div class="list-content"><div class="page-intro"><div class="eyebrow">ESPACE PERSONNEL</div><h2>Historique</h2><p>Retrouve tes conversations enregistrées sur cet appareil.</p></div><div class="history-list" id="history-list"><div class="card"><div class="card-sub">Aucune conversation enregistrée pour le moment.</div></div></div></div>
+          </section>
+
+          <section class="screen" id="screen-business">
+            <div class="list-content business-content">
+              <div class="page-intro"><div class="eyebrow">RÊVE BUSINESS</div><h2>Pilote ton activité.</h2><p>Centralise les indicateurs de ton activité et demande à Rêve des analyses fondées sur tes données.</p></div>
+              <form class="workspace-form business-form" id="business-form" onsubmit="saveBusinessEntry(event)">
+                <input id="business-name" maxlength="100" placeholder="Nom de ton business (ex. Ma boutique)" required>
+                <div class="form-row"><input id="business-date" type="date" required><input id="business-revenue" type="number" min="0" step="0.01" placeholder="Chiffre d'affaires" required><input id="business-customers" type="number" min="0" step="1" placeholder="Clients" required></div>
+                <div class="form-row"><input id="business-orders" type="number" min="0" step="1" placeholder="Commandes" required><button class="primary-action" type="submit">Ajouter les données</button></div>
+              </form>
+              <div class="business-stats" id="business-stats"></div>
+              <div class="business-chart-card"><div class="business-chart-head"><div><strong>Évolution du chiffre d'affaires</strong><p>Historique des données enregistrées</p></div><span class="workspace-badge">Données locales</span></div><div id="business-chart" class="business-chart"><div class="workspace-empty">Ajoute une première période pour afficher ta courbe.</div></div></div>
+              <div class="business-actions"><button class="primary-action" onclick="askBusinessAI()">✦ Analyser mon business avec Rêve</button><button class="quiet-action" onclick="switchScreen('chat')">Ouvrir la conversation</button></div>
+              <div id="business-history" class="workspace-list"></div>
+            </div>
+          </section>
+          <section class="screen" id="screen-school">
+            <div class="list-content">
+              <div class="page-intro"><div class="eyebrow">RÊVE SCHOOL</div><h2>Apprends avec méthode.</h2><p>Un espace pour comprendre tes cours, organiser tes révisions et progresser à ton rythme.</p></div>
+              <div class="school-grid">
+                <button class="school-card" onclick="askSchool('Explique-moi un cours difficile étape par étape, avec des exemples adaptés à mon niveau.')"><span>01</span><strong>Comprendre un cours</strong><small>Explications claires et exemples</small></button>
+                <button class="school-card" onclick="askSchool('Aide-moi à construire un planning de révision réaliste selon mes matières et mes échéances.')"><span>02</span><strong>Organiser mes révisions</strong><small>Planning et priorités</small></button>
+                <button class="school-card" onclick="askSchool('Fais-moi travailler avec des exercices progressifs, puis corrige mes réponses en expliquant mes erreurs.')"><span>03</span><strong>M'entraîner</strong><small>Exercices et corrections guidées</small></button>
+                <button class="school-card" onclick="askSchool('Donne-moi des conseils concrets pour mieux mémoriser, rester concentré et préparer mes évaluations.')"><span>04</span><strong>Conseils scolaires</strong><small>Méthode, concentration et mémoire</small></button>
+              </div>
+              <form class="workspace-form" onsubmit="askSchoolFromForm(event)"><input id="school-level" maxlength="80" placeholder="Classe / niveau (facultatif)"><input id="school-subject" maxlength="80" placeholder="Matière à travailler"><textarea id="school-question" maxlength="2000" placeholder="Décris ce que tu veux comprendre ou améliorer…"></textarea><button class="primary-action" type="submit">Demander conseil à Rêve School</button></form>
+            </div>
           </section>
 
           <section class="screen" id="screen-profile">
@@ -583,6 +944,8 @@
                 <div class="settings-item"><span>État de l'intelligence</span><span class="settings-value" id="profile-ai-state">Moteur à installer</span></div>
                 <div class="settings-item"><span>Modèle local</span><span class="settings-value">Qwen3 · 1.7B</span></div>
                 <div class="settings-item"><span>Confidentialité</span><span class="settings-value">Traitement local</span></div>
+                <div class="settings-item"><span>Identité</span><span class="settings-value">Rêve · intelligence personnelle</span></div>
+                <div class="settings-item"><span>Évolution</span><span class="settings-value">Retours enregistrés localement</span></div>
                 <div class="settings-item"><span>Session</span><button onclick="logoutOrGuest()" id="logout-button">Quitter le profil</button></div>
               </div>
             </div>
@@ -593,7 +956,12 @@
           <button class="nav-item active" onclick="switchScreen('chat')" data-screen="chat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M20 11.5a7.5 7.5 0 0 1-7.5 7.5H5l-1 2v-5.5A7.5 7.5 0 1 1 20 11.5Z"/></svg>Chat</button>
           <button class="nav-item" onclick="switchScreen('tasks')" data-screen="tasks"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M9 6h11M9 12h11M9 18h11M3 6l2 2 3-3M3 12l2 2 3-3"/></svg>Tâches</button>
           <button class="nav-item" onclick="switchScreen('notes')" data-screen="notes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M6 3h9l4 4v14H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Z"/><path d="M14 3v5h5"/></svg>Notes</button>
+          <button class="nav-item" onclick="switchScreen('projects')" data-screen="projects"><span class="nav-symbol">◇</span>Projets</button>
+          <button class="nav-item" onclick="switchScreen('memory')" data-screen="memory"><span class="nav-symbol">✧</span>Mémoire</button>
+
           <button class="nav-item" onclick="switchScreen('history')" data-screen="history"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Historique</button>
+          <button class="nav-item" onclick="switchScreen('business')" data-screen="business"><span class="nav-symbol">↗</span>Business</button>
+          <button class="nav-item" onclick="switchScreen('school')" data-screen="school"><span class="nav-symbol">▤</span>School</button>
           <button class="nav-item" onclick="switchScreen('profile')" data-screen="profile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>Profil</button>
         </nav>
       </div>
@@ -699,10 +1067,43 @@
             welcome.classList.add('hide');
             setTimeout(() => {
                 welcome.style.display = 'none';
-                document.getElementById('app').classList.add('active');
-                bootApp();
+                document.getElementById('mode-picker').hidden = false;
             }, 1200);
         }
+
+        // ========== UNIVERS RÊVE ==========
+        let selectedMode = localStorage.getItem('reve_selected_mode_v1') || 'reve';
+        const businessStorageKey = 'reve_business_metrics_v1';
+        function chooseMode(mode) {
+            selectedMode = ['reve','business','school'].includes(mode) ? mode : 'reve';
+            localStorage.setItem('reve_selected_mode_v1', selectedMode);
+            document.getElementById('mode-picker').hidden = true;
+            document.getElementById('app').classList.add('active');
+            if (selectedMode === 'business') document.getElementById('screen-heading').textContent = 'Rêve Business';
+            else if (selectedMode === 'school') document.getElementById('screen-heading').textContent = 'Rêve School';
+            bootApp();
+        }
+        function showModePicker() { document.getElementById('mode-picker').hidden = false; }
+        function readBusinessMetrics() { try { const rows=JSON.parse(localStorage.getItem(businessStorageKey)||'[]'); return Array.isArray(rows)?rows:[]; } catch(_){return [];} }
+        function saveBusinessEntry(event) {
+            event.preventDefault();
+            const row={id:Date.now(),name:document.getElementById('business-name').value.trim(),date:document.getElementById('business-date').value,revenue:Number(document.getElementById('business-revenue').value),customers:Number(document.getElementById('business-customers').value),orders:Number(document.getElementById('business-orders').value)};
+            if(!row.name||!row.date||![row.revenue,row.customers,row.orders].every(Number.isFinite)){showToast('Vérifie les informations saisies.');return;}
+            const rows=readBusinessMetrics();rows.push(row);rows.sort((a,b)=>a.date.localeCompare(b.date));localStorage.setItem(businessStorageKey,JSON.stringify(rows));
+            document.getElementById('business-form')?.reset(); renderBusinessDashboard(); showToast('Indicateurs enregistrés sur cet appareil.');
+        }
+        function renderBusinessDashboard(){
+            const rows=readBusinessMetrics(),stats=document.getElementById('business-stats'),chart=document.getElementById('business-chart'),history=document.getElementById('business-history');if(!stats||!chart||!history)return;
+            const latest=rows[rows.length-1],sum=rows.reduce((a,r)=>a+r.revenue,0),customers=latest?latest.customers:0,orders=latest?latest.orders:0;
+            stats.innerHTML='';[['CA cumulé',sum.toLocaleString('fr-FR',{maximumFractionDigits:2})],['Clients (dernière période)',customers.toLocaleString('fr-FR')],['Commandes (dernière période)',orders.toLocaleString('fr-FR')]].forEach(([label,value])=>{const el=document.createElement('div');el.className='business-stat';const l=document.createElement('span');l.textContent=label;const v=document.createElement('strong');v.textContent=value;el.append(l,v);stats.append(el)});
+            if(!rows.length){chart.innerHTML='<div class="workspace-empty">Ajoute une première période pour afficher ta courbe.</div>';history.innerHTML='';return;}
+            const max=Math.max(1,...rows.map(r=>r.revenue)),points=rows.map((r,i)=>`${rows.length===1?50:10+i*(80/(rows.length-1))},${150-(r.revenue/max)*125}`).join(' ');
+            chart.innerHTML=`<svg viewBox="0 0 100 175" preserveAspectRatio="none" role="img" aria-label="Courbe du chiffre d'affaires"><defs><linearGradient id="businessFill" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#7185e7" stop-opacity=".25"/><stop offset="1" stop-color="#7185e7" stop-opacity="0"/></linearGradient></defs><path d="M ${points} L 90 160 L 10 160 Z" fill="url(#businessFill)"/><polyline points="${points}" fill="none" stroke="#667be0" stroke-width="2.5" vector-effect="non-scaling-stroke" stroke-linecap="round" stroke-linejoin="round"/>${rows.map((r,i)=>{const x=rows.length===1?50:10+i*(80/(rows.length-1)),y=150-(r.revenue/max)*125;return `<circle cx="${x}" cy="${y}" r="2.2" fill="#536bd4"/>`}).join('')}</svg><div class="workspace-date">${rows[0].date} → ${rows[rows.length-1].date} · ${rows.length} relevé(s)</div>`;
+            history.innerHTML='';rows.slice().reverse().forEach(r=>{const card=document.createElement('article');card.className='workspace-card';const title=document.createElement('strong');title.textContent=r.name+' · '+r.date;const p=document.createElement('p');p.textContent=`CA : ${r.revenue.toLocaleString('fr-FR')} · Clients : ${r.customers} · Commandes : ${r.orders}`;const del=document.createElement('button');del.className='quiet-action';del.textContent='Supprimer';del.onclick=()=>{localStorage.setItem(businessStorageKey,JSON.stringify(readBusinessMetrics().filter(x=>x.id!==r.id)));renderBusinessDashboard()};card.append(title,p,del);history.append(card)});
+        }
+        function askBusinessAI(){const rows=readBusinessMetrics();const name=document.getElementById('business-name').value.trim()||rows[rows.length-1]?.name||'mon activité';const data=rows.slice(-12).map(r=>`${r.date}: CA ${r.revenue}, ${r.customers} clients, ${r.orders} commandes`).join('\n')||'Aucune donnée chiffrée enregistrée pour le moment.';switchScreen('chat');const input=document.getElementById('chat-input');input.value=`Agis comme mon conseiller en gestion pour ${name}. Analyse ces données réelles, distingue les faits des hypothèses, repère les tendances et propose 3 actions concrètes adaptées à mon activité.\n${data}`;resizeComposer(input);input.focus();}
+        function askSchool(prompt){switchScreen('chat');const input=document.getElementById('chat-input');input.value=prompt;resizeComposer(input);input.focus();}
+        function askSchoolFromForm(event){event.preventDefault();const level=document.getElementById('school-level').value.trim(),subject=document.getElementById('school-subject').value.trim(),question=document.getElementById('school-question').value.trim();askSchool(`Je suis au niveau ${level||'non précisé'}. Matière : ${subject||'non précisée'}. Aide-moi : ${question||'Donne-moi des conseils pour progresser dans cette matière.'}`);}
 
         // ========== API LOCALE ==========
         async function api(path, options = {}) {
@@ -808,8 +1209,9 @@
             document.getElementById('profile-email').textContent = currentProfile.guest ? 'Profil invité · données locales' : currentProfile.email;
             document.getElementById('account-state').textContent = currentProfile.guest ? 'Espace invité · local' : 'Compte local';
             document.getElementById('logout-button').textContent = currentProfile.guest ? 'Revenir à la connexion' : 'Se déconnecter';
-            switchScreen('chat');
+            switchScreen(selectedMode === 'business' ? 'business' : selectedMode === 'school' ? 'school' : 'chat');
             await updateAIStatus();
+            await Promise.all(['tasks','notes','projects','memory'].map(loadWorkspace));
             const data = await api('/api/conversations');
             const conversations = data.conversations || [];
             if (conversations.length) {
@@ -957,6 +1359,7 @@
             const text = document.createElement('div');
             text.textContent = content;
             body.appendChild(text);
+            if (role !== 'user') { const feedback=document.createElement('div'); feedback.className='answer-feedback'; const good=document.createElement('button');good.type='button';good.textContent='Utile';good.onclick=()=>rateLastAnswer('useful'); const bad=document.createElement('button');bad.type='button';bad.textContent='À améliorer';bad.onclick=()=>rateLastAnswer('not-useful');feedback.append(good,bad);body.appendChild(feedback); }
             article.append(avatar, body);
             area.appendChild(article);
             area.scrollTop = area.scrollHeight;
@@ -990,7 +1393,7 @@
                 try {
                     const result = await api('/api/chat', {
                         method: 'POST',
-                        body: JSON.stringify({ conversationId: currentConversationId, message })
+                        body: JSON.stringify({ conversationId: currentConversationId, message: (selectedMode === 'business' ? '[MODE RÊVE BUSINESS] Tu es conseiller en entrepreneuriat et gestion. Utilise les données fournies, ne fabrique aucun chiffre, signale les incertitudes et propose des actions concrètes.\n' : selectedMode === 'school' ? '[MODE RÊVE SCHOOL] Tu es un accompagnateur scolaire bienveillant. Explique progressivement, adapte-toi au niveau indiqué, aide à apprendre et ne donne pas simplement les réponses sans explication lorsque l’élève doit s’entraîner.\n' : '') + message })
                     });
                     typing.remove();
                     renderMessage('assistant', result.reply);
@@ -1056,11 +1459,59 @@
         function switchScreen(name) {
             document.querySelectorAll('.screen').forEach(screen => screen.classList.toggle('active', screen.id === 'screen-' + name));
             document.querySelectorAll('.nav-item[data-screen]').forEach(button => button.classList.toggle('active', button.dataset.screen === name));
-            const headings = { chat: 'Conversation', tasks: 'Tâches', notes: 'Notes', history: 'Historique', profile: 'Profil & paramètres' };
+            const headings = { chat: 'Conversation', business: 'Rêve Business', school: 'Rêve School', tasks: 'Tâches', notes: 'Notes', projects: 'Projets', memory: 'Mémoire', history: 'Historique', profile: 'Profil & paramètres' };
             const heading = document.getElementById('screen-heading');
             if (heading) heading.textContent = headings[name] || 'Rêve';
             if (name === 'history') refreshConversationLists().catch(error => showToast(error.message));
+            if (['tasks','notes','projects','memory'].includes(name)) loadWorkspace(name).catch(error => showToast(error.message));
+            if (name === 'business') renderBusinessDashboard();
         }
+        // ========== ESPACE DE TRAVAIL, MÉMOIRE ET CONNAISSANCES LOCALES ==========
+        const workspaceRoutes = { tasks:'/api/tasks', notes:'/api/notes', projects:'/api/projects', memory:'/api/memories' };
+        function makeWorkspaceCard(title, description, meta, actions) {
+            const card=document.createElement('article'); card.className='workspace-card';
+            const top=document.createElement('div'); top.className='workspace-card-top';
+            const heading=document.createElement('strong'); heading.textContent=title; top.appendChild(heading);
+            if(meta){const badge=document.createElement('span');badge.className='workspace-badge';badge.textContent=meta;top.appendChild(badge)}
+            const body=document.createElement('p');body.textContent=description||'';card.append(top,body);
+            const footer=document.createElement('div');footer.className='workspace-actions'; actions.forEach(a=>footer.appendChild(a));card.appendChild(footer);return card;
+        }
+        function actionButton(label, handler, subtle=false) { const b=document.createElement('button');b.type='button';b.className=subtle?'quiet-action':'mini-action';b.textContent=label;b.addEventListener('click',handler);return b; }
+        async function loadWorkspace(name) {
+            const endpoint=workspaceRoutes[name]; if(!endpoint)return;
+            const data=await api(endpoint); const items=data.items||[];
+            const target=document.getElementById(name==='tasks'?'tasks-list':name==='notes'?'notes-list':name==='projects'?'projects-list':'memory-list');
+            if(!target)return; target.innerHTML='';
+            if(!items.length){const empty=document.createElement('div');empty.className='workspace-empty';empty.textContent=({tasks:'Aucune tâche pour le moment. Ajoute ta première priorité.',notes:'Aucune note enregistrée.',projects:'Aucun projet créé.',memory:'Aucun souvenir enregistré. Rêve ne conserve rien ici sans ton accord.'})[name];target.appendChild(empty);}
+            items.forEach(item=>{
+                let card;
+                if(name==='tasks'){
+                    card=makeWorkspaceCard(item.title,item.details, item.done?'Terminée':('Priorité '+item.priority),[]);
+                    card.classList.toggle('is-done',!!item.done);
+                    if(item.dueDate){const due=document.createElement('small');due.className='workspace-date';due.textContent='Échéance : '+item.dueDate;card.querySelector('p').append(' ',due)}
+                    card.querySelector('.workspace-actions').append(actionButton(item.done?'Marquer à faire':'Terminer',async()=>{await api(endpoint+'/'+item.id,{method:'PATCH',body:JSON.stringify({done:!item.done})});loadWorkspace(name)}),actionButton('Supprimer',async()=>{if(confirm('Supprimer cette tâche ?')){await api(endpoint+'/'+item.id,{method:'DELETE'});loadWorkspace(name)}},true));
+                } else if(name==='notes'){
+                    card=makeWorkspaceCard(item.title,item.content,new Date(item.updatedAt).toLocaleDateString('fr-FR'),[]);
+                    card.querySelector('.workspace-actions').append(actionButton('Supprimer',async()=>{if(confirm('Supprimer cette note ?')){await api(endpoint+'/'+item.id,{method:'DELETE'});loadWorkspace(name)}},true));
+                } else if(name==='projects'){
+                    card=makeWorkspaceCard(item.name,item.description,item.status,[]);
+                    card.querySelector('.workspace-actions').append(actionButton(item.status==='Terminé'?'Réactiver':'Marquer terminé',async()=>{await api(endpoint+'/'+item.id,{method:'PATCH',body:JSON.stringify({status:item.status==='Terminé'?'Actif':'Terminé'})});loadWorkspace(name)}),actionButton('Supprimer',async()=>{if(confirm('Supprimer ce projet ?')){await api(endpoint+'/'+item.id,{method:'DELETE'});loadWorkspace(name)}},true));
+                } else {
+                    card=makeWorkspaceCard(item.text,item.category||'Personnel',new Date(item.createdAt).toLocaleDateString('fr-FR'),[]);
+                    card.querySelector('.workspace-actions').append(actionButton('Supprimer ce souvenir',async()=>{if(confirm('Supprimer ce souvenir de la mémoire de Rêve ?')){await api(endpoint+'/'+item.id,{method:'DELETE'});loadWorkspace(name)}},true));
+                }
+                target.appendChild(card);
+            });
+            if(name==='memory')loadKnowledge();
+        }
+        async function createTask(event){event.preventDefault();const title=document.getElementById('task-title').value.trim();if(!title)return;await api('/api/tasks',{method:'POST',body:JSON.stringify({title,details:document.getElementById('task-details').value,priority:document.getElementById('task-priority').value,dueDate:document.getElementById('task-date').value})});event.target.reset();loadWorkspace('tasks');showToast('Tâche enregistrée.');}
+        async function createNote(event){event.preventDefault();await api('/api/notes',{method:'POST',body:JSON.stringify({title:document.getElementById('note-title').value,content:document.getElementById('note-content').value})});event.target.reset();loadWorkspace('notes');showToast('Note enregistrée localement.');}
+        async function createProject(event){event.preventDefault();await api('/api/projects',{method:'POST',body:JSON.stringify({name:document.getElementById('project-name').value,description:document.getElementById('project-description').value})});event.target.reset();loadWorkspace('projects');showToast('Projet créé.');}
+        async function saveMemory(event){event.preventDefault();await api('/api/memories',{method:'POST',body:JSON.stringify({text:document.getElementById('memory-text').value,category:document.getElementById('memory-category').value})});document.getElementById('memory-text').value='';loadWorkspace('memory');showToast('Souvenir ajouté à la mémoire de Rêve.');}
+        async function saveKnowledgeFile(input){const file=input.files&&input.files[0];if(!file)return;if(file.size>300*1024){showToast('Limite : 300 Ko par document.');input.value='';return;}try{const content=await file.text();await api('/api/knowledge',{method:'POST',body:JSON.stringify({name:file.name,content})});await loadKnowledge();showToast('Document ajouté à la bibliothèque locale.');}catch(e){showToast(e.message)}input.value='';}
+        async function loadKnowledge(){const target=document.getElementById('knowledge-list');if(!target)return;const data=await api('/api/knowledge');target.innerHTML='';if(!(data.documents||[]).length){target.textContent='Aucun document ajouté.';return;}data.documents.forEach(doc=>{const row=document.createElement('div');row.className='knowledge-row';const name=document.createElement('span');name.textContent=doc.name;const del=actionButton('Retirer',async()=>{await api('/api/knowledge/'+doc.id,{method:'DELETE'});loadKnowledge()},true);row.append(name,del);target.append(row)});}
+        async function rateLastAnswer(rating){try{await api('/api/feedback',{method:'POST',body:JSON.stringify({rating})});showToast('Merci, ton retour a été enregistré localement.');}catch(e){showToast(e.message)}}
+
         function showToast(message) {
             const toast = document.getElementById('toast');
             if (!toast) return;
