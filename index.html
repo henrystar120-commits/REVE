@@ -1,0 +1,1355 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#171322">
+    <title>Rêve — Intelligence personnelle</title>
+    <style>
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rêve — Maquette</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600;1,700&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --bg: #f0eeeb;
+            --bg-light: #f5f3f0;
+            --text: #111111;
+            --text-dark: #111111;
+            --glass: rgba(255, 255, 255, 0.42);
+            --glass-border: rgba(255, 255, 255, 0.55);
+            --gray: #666;
+            --gray-light: #999;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            min-height: 100vh;
+            overflow: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* ========== WELCOME SCREEN ========== */
+        #welcome {
+            position: fixed;
+            inset: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            background: #f2f0ed;
+            z-index: 100;
+            transition: opacity 1.2s ease, visibility 1.2s ease;
+        }
+
+        #welcome.hide {
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+        }
+
+        .welcome-content {
+            text-align: center;
+            max-width: 360px;
+            padding: 0 32px;
+        }
+
+        .welcome-hello {
+            font-family: 'Cormorant Garamond', Georgia, serif;
+            font-size: 56px;
+            font-weight: 600;
+            font-style: italic;
+            letter-spacing: 1px;
+            min-height: 68px;
+        }
+
+        .welcome-bienvenue {
+            font-family: 'Cormorant Garamond', Georgia, serif;
+            font-size: 32px;
+            font-weight: 600;
+            font-style: italic;
+            letter-spacing: 0.5px;
+            margin-top: 10px;
+            min-height: 40px;
+        }
+
+        .welcome-hello, .welcome-bienvenue {
+            color: #111;
+        }
+
+        .welcome-text {
+            font-family: 'Cormorant Garamond', Georgia, serif;
+            font-size: 17px;
+            font-weight: 500;
+            font-style: italic;
+            color: rgba(0,0,0,0.45);
+            line-height: 1.7;
+            margin-top: 44px;
+            letter-spacing: 0.2px;
+            min-height: 60px;
+            white-space: pre-line;
+        }
+
+        .welcome-btn {
+            margin-top: 56px;
+            padding: 14px 48px;
+            background: rgba(255,255,255,0.4);
+            border: 1px solid rgba(255,255,255,0.55);
+            border-radius: 980px;
+            color: #111;
+            font-size: 15px;
+            font-weight: 500;
+            cursor: pointer;
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            opacity: 0;
+            transition: opacity 0.8s ease, background 0.3s ease, transform 0.2s ease;
+            pointer-events: none;
+        }
+
+        .welcome-btn.show {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .welcome-btn:hover {
+            background: rgba(255,255,255,0.6);
+        }
+
+        .cursor {
+            display: inline-block;
+            width: 2px;
+            height: 1.1em;
+            background: rgba(0,0,0,0.5);
+            margin-left: 2px;
+            vertical-align: text-bottom;
+            animation: blink 0.8s step-end infinite;
+        }
+
+        @keyframes blink {
+            50% { opacity: 0; }
+        }
+
+        .welcome-btn:hover {
+            background: rgba(255,255,255,0.18);
+            transform: scale(1.02);
+        }
+
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(18px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+
+        /* ========== REVE APP - VIOLET GLASS SYSTEM ========== */
+        :root {
+            --ink: #171326;
+            --ink-soft: #a9a1bd;
+            --violet: #9874ff;
+            --violet-bright: #b49aff;
+            --violet-dark: #7250d8;
+            --panel: rgba(28, 23, 43, .92);
+            --panel-soft: rgba(255,255,255,.055);
+            --line: rgba(255,255,255,.09);
+            --white: #fff;
+        }
+
+        body {
+            background:
+              radial-gradient(ellipse at 12% 9%, rgba(199,174,255,.48), transparent 34%),
+              radial-gradient(ellipse at 90% 90%, rgba(161,132,255,.24), transparent 34%),
+              #f2eff8;
+        }
+
+        #app {
+            display: none;
+            width: 100%;
+            height: 100vh;
+            min-height: 620px;
+            max-width: 1680px;
+            margin: 0 auto;
+            position: relative;
+            padding: 18px;
+            overflow: hidden;
+            background: transparent;
+        }
+        #app.active { display: flex; }
+
+        .app-shell {
+            width: 100%;
+            height: 100%;
+            min-height: 0;
+            display: grid;
+            grid-template-columns: 252px minmax(0,1fr);
+            overflow: hidden;
+            border: 1px solid rgba(255,255,255,.72);
+            border-radius: 28px;
+            background: linear-gradient(135deg, rgba(255,255,255,.84), rgba(248,245,255,.73));
+            box-shadow: 0 30px 90px rgba(61,45,100,.18), 0 3px 12px rgba(61,45,100,.06);
+            backdrop-filter: blur(30px);
+            -webkit-backdrop-filter: blur(30px);
+        }
+
+        .sidebar {
+            min-width: 0;
+            display: flex;
+            flex-direction: column;
+            padding: 24px 16px 16px;
+            background: linear-gradient(180deg, rgba(250,248,255,.96), rgba(242,237,252,.92));
+            border-right: 1px solid rgba(108,85,160,.10);
+        }
+        .brand-row { display:flex; align-items:center; gap:11px; padding:0 10px 27px; }
+        .brand-orb, .mini-orb {
+            position:relative; display:inline-block; flex:0 0 auto; border-radius:50%;
+            background: radial-gradient(circle at 38% 32%, #fff 0 5%, #eee5ff 12%, #ba9aff 33%, #8963ee 58%, #5534af 82%, #37216f 100%);
+            box-shadow: 0 0 18px rgba(151,112,255,.45), inset -5px -6px 12px rgba(48,28,110,.25), inset 4px 4px 10px rgba(255,255,255,.75);
+        }
+        .brand-orb { width:34px; height:34px; }
+        .brand-orb:after, .mini-orb:after { content:""; position:absolute; width:42%; height:20%; top:17%; left:18%; border-radius:50%; background:rgba(255,255,255,.75); filter:blur(5px); transform:rotate(-28deg); }
+        .brand-name { color:#242039; font-size:20px; font-weight:650; letter-spacing:-.9px; }
+        .brand-name span { color:#9776ec; }
+        .brand-caption { display:block; color:#a29ab7; font-size:9px; letter-spacing:1.8px; text-transform:uppercase; margin-top:2px; }
+
+        .new-chat-btn {
+            display:flex; align-items:center; justify-content:center; gap:10px; width:100%;
+            padding:13px 14px; border:1px solid rgba(140,111,223,.25); border-radius:14px;
+            background:linear-gradient(135deg,#a98aff,#8664e7); color:#fff; font:600 13px Inter,sans-serif;
+            box-shadow:0 9px 22px rgba(132,98,220,.22); cursor:pointer; transition:.2s ease;
+        }
+        .new-chat-btn:hover { transform:translateY(-1px); box-shadow:0 13px 26px rgba(132,98,220,.28); }
+        .new-chat-btn svg { width:17px;height:17px; }
+        .side-label { margin:26px 10px 10px; color:#a69db8; font-size:9px; font-weight:700; letter-spacing:1.5px; text-transform:uppercase; }
+        .side-nav { display:grid; gap:5px; }
+        .nav-item {
+            width:100%; display:flex; align-items:center; gap:12px; padding:11px 12px;
+            border:0; border-radius:12px; background:transparent; color:#777087; text-align:left;
+            font:500 12px Inter,sans-serif; cursor:pointer; transition:background .2s,color .2s;
+        }
+        .nav-item svg { width:17px; height:17px; opacity:.82; }
+        .nav-item:hover { background:rgba(151,119,231,.08); color:#4b3c71; }
+        .nav-item.active { background:linear-gradient(100deg,rgba(160,129,244,.17),rgba(160,129,244,.07)); color:#7656cb; font-weight:650; }
+        .nav-item.active svg { color:#8c6be5; opacity:1; }
+        .recent-list { display:grid; gap:3px; overflow:auto; min-height:0; }
+        .recent-item { width:100%; overflow:hidden; padding:9px 11px; border:0; border-radius:9px; background:transparent; color:#898299; text-align:left; white-space:nowrap; text-overflow:ellipsis; font:400 11px Inter,sans-serif; cursor:pointer; }
+        .recent-item:hover, .recent-item.active { background:rgba(151,119,231,.09); color:#51416f; }
+        .sidebar-spacer { flex:1; min-height:22px; }
+        .sidebar-bottom { border-top:1px solid rgba(108,85,160,.10); padding-top:14px; }
+        .account-button { width:100%; display:flex; align-items:center; gap:10px; padding:9px; border:0; border-radius:13px; background:transparent; cursor:pointer; text-align:left; }
+        .account-button:hover { background:rgba(151,119,231,.08); }
+        .account-avatar { width:34px; height:34px; display:grid; place-items:center; border-radius:12px; background:linear-gradient(145deg,#dbcfff,#9a7bea); color:white; font-weight:700; }
+        .account-meta { min-width:0; flex:1; }
+        .account-name { display:block; color:#353047; font-size:11px; font-weight:650; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+        .account-state { display:block; color:#a39bb3; font-size:10px; margin-top:3px; }
+
+        .main-panel { display:flex; flex-direction:column; min-width:0; min-height:0; overflow:hidden; background:#171322; color:#f8f6ff; position:relative; }
+        .main-panel:before { content:""; position:absolute; inset:0; pointer-events:none; background:radial-gradient(ellipse at 50% -15%,rgba(133,93,222,.22),transparent 44%),radial-gradient(ellipse at 100% 100%,rgba(106,70,175,.11),transparent 34%); }
+        .topbar { position:relative; z-index:2; display:flex; align-items:center; justify-content:space-between; min-height:76px; padding:15px 34px; border-bottom:1px solid var(--line); background:rgba(22,18,34,.58); backdrop-filter:blur(22px); }
+        .topbar-kicker { color:#8f84aa; font-size:9px; letter-spacing:1.7px; font-weight:700; text-transform:uppercase; margin-bottom:5px; }
+        .topbar-title { font-size:17px; font-weight:600; letter-spacing:-.4px; }
+        .topbar-actions { display:flex; align-items:center; gap:12px; }
+        .ai-status { display:flex; align-items:center; gap:8px; padding:8px 12px; border:1px solid rgba(255,255,255,.09); border-radius:30px; background:rgba(255,255,255,.045); color:#c1b8d5; font-size:10px; }
+        .ai-status-dot { width:7px;height:7px;border-radius:50%;background:#dda85e;box-shadow:0 0 10px rgba(221,168,94,.55); }
+        .ai-status.ready .ai-status-dot { background:#8ce0bd; box-shadow:0 0 10px rgba(140,224,189,.6); }
+        .top-icon { width:34px;height:34px;display:grid;place-items:center;border:1px solid var(--line);border-radius:11px;background:rgba(255,255,255,.04);color:#b9b0ce;cursor:pointer; }
+        .top-icon:hover { background:rgba(255,255,255,.09); }
+        .top-icon svg { width:16px;height:16px; }
+
+        .screen { display:none; position:relative; z-index:1; flex:1; min-height:0; flex-direction:column; overflow:hidden; }
+        .screen.active { display:flex; }
+        .chat-area { flex:1; min-height:0; overflow:auto; padding:34px max(7%,calc((100% - 820px)/2)) 25px; display:flex; flex-direction:column; gap:20px; scroll-behavior:smooth; }
+        .chat-area::-webkit-scrollbar, .list-content::-webkit-scrollbar { width:6px; }
+        .chat-area::-webkit-scrollbar-thumb, .list-content::-webkit-scrollbar-thumb { background:rgba(255,255,255,.12); border-radius:20px; }
+
+        .empty-state { width:min(100%,700px); margin:auto; padding:20px 12px 35px; text-align:center; animation:fadeUp .65s ease both; }
+        .hero-orb-wrap { width:116px;height:116px; margin:0 auto 28px; display:grid;place-items:center;position:relative; }
+        .hero-orb-wrap:before,.hero-orb-wrap:after { content:"";position:absolute;border:1px solid rgba(179,151,255,.21);border-radius:50%;inset:0;animation:orbPulse 5s ease-in-out infinite; }
+        .hero-orb-wrap:after { inset:-13px; animation-delay:1.6s; opacity:.55; }
+        .hero-orb { width:76px;height:76px;border-radius:50%;position:relative;background:radial-gradient(circle at 35% 28%,#fff 0 4%,#eee5ff 12%,#b899ff 34%,#8960ee 59%,#5c3caf 81%,#332065 100%);box-shadow:0 0 36px rgba(153,115,255,.5),0 0 90px rgba(131,91,231,.23),inset -8px -9px 18px rgba(39,21,86,.35),inset 5px 6px 14px rgba(255,255,255,.65);animation:orbFloat 6s ease-in-out infinite; }
+        .hero-orb:after { content:"";position:absolute;top:15px;left:17px;width:33px;height:10px;border-radius:50%;background:rgba(255,255,255,.7);filter:blur(8px);transform:rotate(-28deg); }
+        @keyframes orbPulse { 0%,100%{transform:scale(.96);opacity:.48}50%{transform:scale(1.04);opacity:1} }
+        @keyframes orbFloat { 0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-5px) scale(1.035)} }
+        .empty-eyebrow { color:#aa91ee; font-size:10px; text-transform:uppercase; letter-spacing:2px; font-weight:700; }
+        .empty-state h1 { margin:14px 0 10px; color:#faf8ff; font-size:clamp(27px,4vw,39px); line-height:1.15; letter-spacing:-1.7px; font-weight:550; }
+        .empty-state p { max-width:470px; margin:0 auto; color:#9991aa; font-size:13px; line-height:1.8; }
+        .suggestion-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; margin:31px auto 0; max-width:590px; }
+        .suggestion { display:flex; align-items:center; gap:11px; text-align:left; padding:14px 15px; border:1px solid rgba(255,255,255,.085); border-radius:14px; background:rgba(255,255,255,.035); color:#c9c2d7; cursor:pointer; transition:.2s ease; }
+        .suggestion:hover { background:rgba(160,128,244,.12); border-color:rgba(177,150,255,.26); transform:translateY(-2px); }
+        .suggestion-icon { flex:0 0 30px;width:30px;height:30px;display:grid;place-items:center;border-radius:10px;background:rgba(159,126,241,.14);color:#b59aff; }
+        .suggestion-icon svg { width:15px;height:15px; }
+        .suggestion strong { display:block;font-size:11px;font-weight:600; }
+        .suggestion small { display:block;margin-top:4px;color:#817991;font-size:10px; }
+
+        .message { max-width:min(82%,720px); display:flex; gap:11px; align-items:flex-start; animation:msgIn .3s ease; }
+        .message.user { align-self:flex-end; flex-direction:row-reverse; }
+        .message-avatar { flex:0 0 28px;width:28px;height:28px;display:grid;place-items:center;border-radius:10px;background:linear-gradient(145deg,#bba4ff,#7754d0);color:#fff;font-size:10px;font-weight:700;box-shadow:0 3px 12px rgba(142,109,232,.23); }
+        .message.user .message-avatar { background:rgba(255,255,255,.10); color:#d8d0ea;box-shadow:none; }
+        .message-content { min-width:0; padding:12px 15px; border-radius:5px 16px 16px 16px; background:rgba(255,255,255,.055); border:1px solid rgba(255,255,255,.065); color:#e8e3f0; font-size:13px; line-height:1.75; white-space:pre-wrap; overflow-wrap:anywhere; }
+        .message.user .message-content { border-radius:16px 5px 16px 16px; background:linear-gradient(135deg,#8b68df,#7452c6); border-color:rgba(194,174,255,.25); color:#fff; }
+        .message-label { color:#a894d8; font-size:9px; letter-spacing:.8px; text-transform:uppercase; margin:0 0 6px; font-weight:700; }
+        .typing { display:flex;gap:5px;align-items:center;padding:13px 4px 13px 39px; }
+        .typing span { width:6px;height:6px;border-radius:50%;background:#b59aff;animation:bounce 1.2s ease-in-out infinite; }
+        .typing span:nth-child(2){animation-delay:.14s}.typing span:nth-child(3){animation-delay:.28s}
+
+        .input-area { position:relative; width:min(100% - 48px,850px); margin:0 auto 24px; padding:0; }
+        .input-shell { display:flex;align-items:flex-end;gap:10px;padding:12px 13px 12px 17px;border:1px solid rgba(200,182,255,.18);border-radius:20px;background:rgba(40,32,58,.88);box-shadow:0 14px 44px rgba(0,0,0,.2),inset 0 1px 0 rgba(255,255,255,.045);backdrop-filter:blur(22px); }
+        .input-shell:focus-within { border-color:rgba(173,145,255,.47);box-shadow:0 0 0 3px rgba(149,115,236,.08),0 14px 44px rgba(0,0,0,.2); }
+        .input-plus { width:34px;height:34px;flex:0 0 34px;display:grid;place-items:center;border:1px solid rgba(255,255,255,.10);border-radius:11px;background:rgba(255,255,255,.055);color:#bcb2d0;cursor:pointer; }
+        .input-plus:hover { background:rgba(160,128,244,.16);color:#d4c6ff; }
+        .input-plus svg { width:17px;height:17px; }
+        #chat-input { flex:1;min-width:0;max-height:160px;resize:none;padding:8px 2px;border:0;outline:0;background:transparent;color:#f6f2ff;font:400 13px/1.5 Inter,sans-serif; }
+        #chat-input::placeholder { color:#89819b; }
+        .send-btn { width:36px;height:36px;flex:0 0 36px;display:grid;place-items:center;border:0;border-radius:12px;background:linear-gradient(145deg,#b59aff,#805ce2);color:white;cursor:pointer;box-shadow:0 5px 15px rgba(121,87,214,.35);transition:.2s; }
+        .send-btn:hover { transform:translateY(-1px);filter:brightness(1.08); }
+        .send-btn svg { width:16px;height:16px; }
+        .composer-hint { margin:10px 4px 0;text-align:center;color:#6d667b;font-size:9px; }
+        .attach-menu { position:absolute;bottom:76px;left:0;z-index:8;width:210px;padding:7px;border:1px solid rgba(255,255,255,.12);border-radius:15px;background:#29223a;box-shadow:0 18px 45px rgba(0,0,0,.35); }
+        .attach-menu[hidden] { display:none; }
+        .attach-menu button { width:100%;display:flex;align-items:center;gap:10px;padding:11px;border:0;border-radius:9px;background:transparent;color:#ddd5ec;text-align:left;font:500 11px Inter,sans-serif;cursor:pointer; }
+        .attach-menu button:hover { background:rgba(255,255,255,.07); }
+
+        .list-content { width:min(100% - 64px,920px);margin:0 auto;padding:32px 0 48px;overflow:auto; }
+        .page-intro { margin:0 0 25px; }
+        .page-intro .eyebrow { color:#ac91ef;font-size:9px;letter-spacing:1.7px;text-transform:uppercase;font-weight:700; }
+        .page-intro h2 { margin:8px 0 6px;color:#f8f5ff;font-size:27px;font-weight:550;letter-spacing:-.9px; }
+        .page-intro p { color:#938aa5;font-size:12px;line-height:1.7; }
+        .section-label { margin:24px 0 11px;color:#a98fee;font-size:9px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase; }
+        .card-grid { display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px; }
+        .card { padding:17px 18px;border:1px solid rgba(255,255,255,.08);border-radius:16px;background:rgba(255,255,255,.045);color:#e9e4f2;transition:.2s; }
+        .card:hover { background:rgba(255,255,255,.065);border-color:rgba(174,149,248,.18); }
+        .task-row { display:flex;align-items:center;gap:12px; }
+        .checkbox { flex:0 0 18px;width:18px;height:18px;border:1px solid rgba(187,162,255,.52);border-radius:6px;cursor:pointer; }
+        .checkbox.checked { background:#9674e8;border-color:#9674e8;position:relative; }
+        .checkbox.checked:after { content:"✓";position:absolute;inset:0;display:grid;place-items:center;color:#fff;font-size:12px; }
+        .task-text { flex:1;min-width:0; }
+        .card-title { color:#e8e2f0;font-size:12px;font-weight:600;line-height:1.5; }
+        .card-sub { margin-top:5px;color:#898198;font-size:10px;line-height:1.5; }
+        .priority { width:7px;height:7px;border-radius:50%;background:#c2a4ff; }
+        .priority.high { background:#f3a28e;box-shadow:0 0 10px rgba(243,162,142,.28); }
+        .note-card { min-height:130px; }
+        .note-top { display:flex;align-items:center;justify-content:space-between;margin-bottom:14px; }
+        .note-mark { width:28px;height:28px;display:grid;place-items:center;border-radius:9px;background:rgba(166,132,247,.14);color:#bca1ff; }
+        .note-date { color:#716980;font-size:9px; }
+        .history-list { display:grid;gap:8px; }
+        .history-row { display:flex;align-items:center;gap:13px;padding:15px;border:1px solid rgba(255,255,255,.07);border-radius:13px;background:rgba(255,255,255,.04);cursor:pointer;text-align:left; }
+        .history-row:hover { background:rgba(255,255,255,.07); }
+        .history-icon { width:34px;height:34px;display:grid;place-items:center;border-radius:11px;background:rgba(156,124,240,.14);color:#b99eff; }
+        .history-icon svg { width:16px;height:16px; }
+        .history-meta { min-width:0;flex:1; }
+        .history-title { color:#e5dff0;font-size:11px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis; }
+        .history-sub { margin-top:4px;color:#898198;font-size:9px; }
+        .profile-card { display:flex;align-items:center;gap:17px;padding:22px;border:1px solid rgba(255,255,255,.09);border-radius:18px;background:linear-gradient(115deg,rgba(153,119,231,.15),rgba(255,255,255,.035)); }
+        .profile-avatar { width:58px;height:58px;display:grid;place-items:center;border-radius:18px;background:linear-gradient(145deg,#c6b1ff,#7954d4);font-size:22px;font-weight:700;box-shadow:0 8px 22px rgba(121,87,214,.25); }
+        .profile-name { font-size:15px;font-weight:650; }
+        .profile-sub { margin-top:5px;color:#9b92ab;font-size:10px; }
+        .settings-list { display:grid;gap:8px;margin-top:18px; }
+        .settings-item { display:flex;align-items:center;justify-content:space-between;padding:15px 17px;border:1px solid rgba(255,255,255,.07);border-radius:12px;background:rgba(255,255,255,.035);color:#d9d2e7;font-size:11px; }
+        .settings-value { color:#9e8bd0;font-size:10px; }
+        .settings-item button { border:0;background:transparent;color:#bb9eff;font:600 10px Inter,sans-serif;cursor:pointer; }
+        .mobile-nav { display:none; }
+        .toast { position:fixed;z-index:900;left:50%;bottom:24px;transform:translate(-50%,20px);padding:11px 16px;border:1px solid rgba(255,255,255,.13);border-radius:12px;background:#29223a;color:#f1ebff;font-size:11px;opacity:0;pointer-events:none;transition:.25s;box-shadow:0 12px 35px rgba(0,0,0,.28); }
+        .toast.show { opacity:1;transform:translate(-50%,0); }
+
+        /* ========== LOCAL ACCOUNT / SIGN-IN PRESENTATION ========== */
+        .auth-screen { position:fixed;z-index:500;inset:0;display:grid;grid-template-columns:minmax(0,1.02fr) minmax(390px,.98fr);background:#f5f1fc;color:#211a31;overflow:auto; }
+        .auth-screen[hidden] { display:none !important; }
+        .auth-visual { position:relative;min-height:100vh;display:flex;flex-direction:column;justify-content:space-between;padding:42px 6.5%;overflow:hidden;background:radial-gradient(ellipse at 48% 43%,rgba(184,151,255,.95),transparent 37%),linear-gradient(145deg,#6b48c7,#9b7aee 49%,#c8b5ff);color:white; }
+        .auth-visual:before,.auth-visual:after { content:"";position:absolute;border:1px solid rgba(255,255,255,.16);border-radius:50%;width:520px;height:520px;left:50%;top:48%;transform:translate(-50%,-50%); }
+        .auth-visual:after { width:680px;height:680px;border-color:rgba(255,255,255,.10); }
+        .auth-brand { position:relative;z-index:2;display:flex;align-items:center;gap:11px;font-size:19px;font-weight:650;letter-spacing:-.7px; }
+        .auth-brand .brand-orb { width:33px;height:33px;border:1px solid rgba(255,255,255,.45); }
+        .auth-orb-large { position:absolute;z-index:1;width:190px;height:190px;left:50%;top:47%;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle at 35% 27%,#fff 0 5%,#f2eaff 13%,#c7a9ff 31%,#9268f3 57%,#6742c1 82%,#42227c 100%);box-shadow:0 0 58px rgba(255,255,255,.43),0 0 150px rgba(51,24,116,.3),inset -15px -18px 28px rgba(50,25,111,.31),inset 10px 12px 22px rgba(255,255,255,.7);animation:orbFloat 7s ease-in-out infinite; }
+        .auth-orb-large:after { content:"";position:absolute;left:37px;top:27px;width:75px;height:25px;border-radius:50%;background:rgba(255,255,255,.8);filter:blur(15px);transform:rotate(-27deg); }
+        .auth-visual-copy { position:relative;z-index:2;max-width:440px;margin:0 auto 7vh;text-align:center; }
+        .auth-visual-copy h1 { font-size:clamp(30px,4vw,48px);font-weight:550;letter-spacing:-1.8px;line-height:1.12; }
+        .auth-visual-copy p { margin-top:15px;color:rgba(255,255,255,.78);font-size:13px;line-height:1.8; }
+        .auth-foot { position:relative;z-index:2;color:rgba(255,255,255,.63);font-size:9px;letter-spacing:1px;text-transform:uppercase; }
+        .auth-side { display:grid;place-items:center;padding:45px 7%; }
+        .auth-card { width:min(100%,410px); }
+        .auth-overline { color:#9474df;font-size:9px;font-weight:750;letter-spacing:1.8px;text-transform:uppercase; }
+        .auth-card h2 { margin:12px 0 9px;color:#262038;font-size:31px;font-weight:600;letter-spacing:-1.2px; }
+        .auth-description { margin-bottom:28px;color:#8e879d;font-size:12px;line-height:1.7; }
+        .auth-tabs { display:grid;grid-template-columns:1fr 1fr;gap:5px;padding:5px;margin-bottom:22px;border:1px solid #ebe5f5;border-radius:13px;background:#eee9f7; }
+        .auth-tab { padding:10px;border:0;border-radius:9px;background:transparent;color:#89819a;font:600 11px Inter,sans-serif;cursor:pointer; }
+        .auth-tab.active { background:white;color:#7352c4;box-shadow:0 2px 8px rgba(76,53,117,.08); }
+        .auth-field { display:grid;gap:8px;margin-bottom:15px; }
+        .auth-field label { color:#5e566f;font-size:10px;font-weight:650; }
+        .auth-field input { width:100%;padding:14px 15px;border:1px solid #e5deef;border-radius:12px;outline:0;background:rgba(255,255,255,.84);color:#302840;font:400 12px Inter,sans-serif;transition:.2s; }
+        .auth-field input:focus { border-color:#a98ce9;box-shadow:0 0 0 3px rgba(169,140,233,.13); }
+        .auth-submit { width:100%;margin-top:5px;padding:14px;border:0;border-radius:12px;background:linear-gradient(110deg,#9c7beb,#7653ce);color:white;font:650 12px Inter,sans-serif;box-shadow:0 8px 20px rgba(126,91,208,.2);cursor:pointer; }
+        .auth-submit:disabled { opacity:.6;cursor:wait; }
+        .auth-divider { display:flex;align-items:center;gap:12px;margin:19px 0;color:#aaa3b5;font-size:9px; }
+        .auth-divider:before,.auth-divider:after { content:"";height:1px;flex:1;background:#e8e1f1; }
+        .guest-btn { width:100%;padding:12px;border:1px solid #e6def1;border-radius:12px;background:transparent;color:#6f6288;font:600 11px Inter,sans-serif;cursor:pointer; }
+        .guest-btn:hover { background:#f0eafa; }
+        .auth-legal { margin-top:19px;color:#aaa3b5;font-size:9px;line-height:1.7;text-align:center; }
+        .auth-error { min-height:17px;margin:0 0 9px;color:#c65e77;font-size:10px;line-height:1.5; }
+
+        @media (max-width: 900px) {
+            #app { padding:10px; }
+            .app-shell { grid-template-columns:218px minmax(0,1fr);border-radius:22px; }
+            .sidebar { padding:20px 12px 13px; }
+            .topbar { padding:14px 22px; }
+            .chat-area { padding-left:5%;padding-right:5%; }
+            .auth-screen { grid-template-columns:.88fr 1.12fr; }
+            .auth-visual { padding:32px 7%; }
+        }
+        @media (max-width: 680px) {
+            body { overflow:hidden; }
+            #app { min-height:0;padding:0;height:100dvh; }
+            .app-shell { grid-template-columns:1fr;border:0;border-radius:0; }
+            .sidebar { display:none; }
+            .main-panel { padding-bottom:68px; }
+            .topbar { min-height:64px;padding:12px 18px; }
+            .topbar-title { font-size:15px; }
+            .ai-status { padding:7px 9px;font-size:9px; }
+            .chat-area { padding:24px 17px 18px; }
+            .empty-state { padding:6px 0 24px; }
+            .hero-orb-wrap { width:98px;height:98px;margin-bottom:22px; }
+            .hero-orb { width:65px;height:65px; }
+            .empty-state h1 { font-size:29px; }
+            .empty-state p { font-size:12px; }
+            .suggestion-grid { gap:8px;margin-top:24px; }
+            .suggestion { padding:11px 9px;gap:8px; }
+            .suggestion-icon { width:27px;height:27px;flex-basis:27px; }
+            .suggestion strong { font-size:10px; }
+            .suggestion small { font-size:9px; }
+            .message { max-width:92%; }
+            .input-area { width:calc(100% - 26px);margin-bottom:12px; }
+            .input-shell { padding:9px;gap:7px;border-radius:17px; }
+            #chat-input { font-size:12px; }
+            .composer-hint { display:none; }
+            .mobile-nav { position:absolute;z-index:10;bottom:0;left:0;right:0;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));padding:8px 4px max(8px,env(safe-area-inset-bottom));border-top:1px solid rgba(255,255,255,.09);background:rgba(24,19,37,.94);backdrop-filter:blur(22px); }
+            .mobile-nav .nav-item { flex-direction:column;justify-content:center;gap:4px;padding:6px 2px;font-size:8px;text-align:center; }
+            .mobile-nav .nav-item svg { width:17px;height:17px; }
+            .list-content { width:calc(100% - 34px);padding:24px 0 24px; }
+            .card-grid { grid-template-columns:1fr; }
+            .page-intro h2 { font-size:24px; }
+            .auth-screen { display:block;overflow:auto;background:#f7f3fd; }
+            .auth-visual { min-height:245px;height:245px;padding:22px 24px; }
+            .auth-visual:before { width:280px;height:280px;top:56%; }
+            .auth-visual:after { width:360px;height:360px;top:56%; }
+            .auth-brand { font-size:16px; }
+            .auth-orb-large { width:86px;height:86px;top:54%; }
+            .auth-visual-copy { margin:0 auto 20px; }
+            .auth-visual-copy h1 { font-size:24px; }
+            .auth-visual-copy p { font-size:10px;margin-top:6px; }
+            .auth-foot { display:none; }
+            .auth-side { padding:27px 23px 36px; }
+            .auth-card h2 { font-size:27px; }
+        }
+        @media (max-width: 380px) {
+            .suggestion-grid { grid-template-columns:1fr; }
+            .suggestion { padding:10px 12px; }
+            .ai-status { max-width:118px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis; }
+        }
+        [hidden] { display:none !important; }
+
+
+
+        /* Ajustements d'affichage Rêve — sans toucher à l'introduction. */
+        #app {
+            height: 100dvh;
+            min-height: 0;
+            padding: clamp(8px, 1.2vh, 16px);
+        }
+        .app-shell { min-height: 0; }
+        .main-panel, .screen.active { min-height: 0; }
+        .chat-area {
+            flex: 1 1 auto;
+            min-height: 0;
+            padding-top: clamp(20px, 3vh, 32px);
+            padding-bottom: 14px;
+            gap: 17px;
+        }
+        .input-area {
+            flex: 0 0 auto;
+            width: min(calc(100% - 64px), 900px);
+            margin: 0 auto clamp(12px, 2vh, 20px);
+        }
+        .input-shell {
+            min-height: 68px;
+            align-items: center;
+            gap: 12px;
+            padding: 10px 12px 10px 14px;
+            border-radius: 19px;
+            background: linear-gradient(135deg, rgba(48,39,68,.96), rgba(35,29,51,.96));
+            border-color: rgba(190,168,255,.22);
+            box-shadow: 0 12px 34px rgba(0,0,0,.22), inset 0 1px 0 rgba(255,255,255,.06);
+        }
+        #chat-input {
+            min-height: 38px;
+            max-height: 120px;
+            padding: 9px 4px;
+            font-size: 14px;
+            line-height: 1.55;
+        }
+        .input-plus { width: 38px; height: 38px; flex-basis: 38px; border-radius: 13px; }
+        .send-btn { width: 40px; height: 40px; flex-basis: 40px; border-radius: 13px; }
+        .composer-hint { margin: 7px 4px 0; font-size: 9px; opacity: .82; }
+        .typing { min-height: 34px; }
+        @media (max-height: 760px) and (min-width: 681px) {
+            #app { padding: 8px; }
+            .input-area { margin-bottom: 9px; }
+            .composer-hint { display: none; }
+            .topbar { min-height: 66px; }
+            .chat-area { padding-top: 18px; padding-bottom: 8px; }
+        }
+        @media (max-width: 900px) and (min-width: 681px) {
+            .input-area { width: calc(100% - 38px); }
+        }
+        @media (max-width: 680px) {
+            #app { height: 100dvh; min-height: 0; padding: 0; }
+            .input-area { width: calc(100% - 26px); margin: 0 auto 10px; }
+            .input-shell { min-height: 60px; padding: 8px 9px; }
+            #chat-input { min-height: 36px; font-size: 13px; }
+        }
+
+
+        /* Rêve 2.0 — composants de travail, mémoire et navigation affinée */
+        .nav-symbol{width:17px;display:inline-grid;place-items:center;font-size:18px;line-height:1;color:currentColor}
+        .workspace-form{display:grid;gap:10px;padding:18px;margin:0 0 22px;border:1px solid rgba(190,168,255,.16);border-radius:18px;background:rgba(255,255,255,.035);box-shadow:0 12px 32px rgba(0,0,0,.12)}
+        .workspace-form input,.workspace-form textarea,.workspace-form select{width:100%;min-width:0;padding:12px 13px;border:1px solid rgba(255,255,255,.11);border-radius:11px;outline:0;background:rgba(255,255,255,.045);color:#f3efff;font:400 12px Inter,sans-serif}
+        .workspace-form input::placeholder,.workspace-form textarea::placeholder{color:#8c849c}
+        .workspace-form input:focus,.workspace-form textarea:focus,.workspace-form select:focus{border-color:rgba(174,145,255,.55);box-shadow:0 0 0 3px rgba(149,115,236,.08)}
+        .workspace-form textarea{min-height:92px;resize:vertical;line-height:1.6}.workspace-form select option{background:#211a30;color:#fff}
+        .form-row{display:flex;gap:9px;align-items:center}.form-row>*{flex:1}
+        .primary-action{display:inline-flex;justify-content:center;align-items:center;padding:11px 15px;border:1px solid rgba(191,169,255,.2);border-radius:11px;background:linear-gradient(130deg,#9c7beb,#7653ce);color:#fff;font:600 11px Inter,sans-serif;cursor:pointer;text-decoration:none;white-space:nowrap}
+        .primary-action:hover{filter:brightness(1.08);transform:translateY(-1px)}.file-action{position:relative;overflow:hidden}
+        .workspace-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+        .workspace-card{min-width:0;padding:16px;border:1px solid rgba(255,255,255,.09);border-radius:15px;background:rgba(255,255,255,.045)}
+        .workspace-card.is-done{opacity:.62}.workspace-card.is-done strong{text-decoration:line-through}
+        .workspace-card-top{display:flex;align-items:flex-start;justify-content:space-between;gap:9px}.workspace-card strong{color:#f1ecff;font-size:12px;line-height:1.5;overflow-wrap:anywhere}
+        .workspace-card p{margin:9px 0 13px;color:#a69db7;font-size:11px;line-height:1.7;white-space:pre-wrap;overflow-wrap:anywhere}
+        .workspace-badge{flex:0 0 auto;padding:5px 8px;border-radius:20px;background:rgba(164,133,246,.12);color:#c6b3ff;font-size:9px}
+        .workspace-actions{display:flex;flex-wrap:wrap;gap:7px}.mini-action,.quiet-action{padding:7px 10px;border:1px solid rgba(255,255,255,.11);border-radius:9px;background:rgba(157,124,239,.13);color:#d5c8ff;font:500 10px Inter,sans-serif;cursor:pointer}.quiet-action{background:transparent;color:#a49bb4}
+        .workspace-empty{grid-column:1/-1;padding:24px;border:1px dashed rgba(255,255,255,.13);border-radius:14px;color:#8e859e;font-size:11px;text-align:center}
+        .workspace-date{display:block;margin-top:6px;color:#9c8cbe;font-size:10px}
+        .knowledge-panel{margin-top:25px;padding:18px;border:1px solid rgba(255,255,255,.09);border-radius:16px;background:rgba(255,255,255,.025)}
+        .knowledge-heading{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:14px}.knowledge-heading strong{font-size:12px;color:#eee8ff}.knowledge-heading p{margin-top:5px;color:#9289a2;font-size:10px;line-height:1.6}
+        .knowledge-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 0;border-top:1px solid rgba(255,255,255,.07);color:#c9c1d8;font-size:11px}.knowledge-row span{overflow-wrap:anywhere}
+        .answer-feedback{display:flex;gap:8px;margin-top:9px}.answer-feedback button{padding:4px 7px;border:0;border-radius:7px;background:rgba(255,255,255,.045);color:#948aa7;font:500 9px Inter,sans-serif;cursor:pointer}.answer-feedback button:hover{color:#d2c3ff;background:rgba(157,124,239,.12)}
+        .input-area{width:min(calc(100% - 48px),900px);margin-bottom:clamp(10px,1.5vh,16px)}
+        .chat-area{padding-bottom:10px}.input-shell{box-shadow:0 16px 42px rgba(0,0,0,.27),0 0 0 1px rgba(179,151,255,.035),inset 0 1px 0 rgba(255,255,255,.07)}
+        @media(max-width:680px){.workspace-list{grid-template-columns:1fr}.form-row{flex-wrap:wrap}.form-row>*{flex:1 1 40%}.form-row .primary-action{flex:1 1 100%}.knowledge-heading{align-items:flex-start;flex-direction:column}.mobile-nav .nav-item{font-size:7px}.mobile-nav .nav-item svg{width:15px;height:15px}}
+
+    
+
+        /* CORRECTIF RÊVE 2.0.1 — zone de saisie toujours accessible */
+        html, body {
+            width: 100%;
+            height: 100%;
+            min-height: 0;
+            overflow: hidden;
+        }
+        #app {
+            width: 100%;
+            height: 100vh;
+            height: 100dvh;
+            min-height: 0;
+            overflow: hidden;
+        }
+        .app-shell {
+            width: 100%;
+            height: 100%;
+            min-height: 0;
+            grid-template-rows: minmax(0, 1fr);
+            overflow: hidden;
+        }
+        .main-panel {
+            height: 100%;
+            min-height: 0;
+            overflow: hidden;
+        }
+        .screen#screen-chat {
+            flex: 1 1 0%;
+            height: 0;
+            min-height: 0;
+            overflow: hidden;
+        }
+        #screen-chat .chat-area {
+            flex: 1 1 0%;
+            min-height: 0;
+            overflow-y: auto;
+            overscroll-behavior: contain;
+        }
+        #screen-chat .input-area {
+            position: relative;
+            z-index: 5;
+            flex: 0 0 auto;
+            width: min(calc(100% - 64px), 900px);
+            max-width: 900px;
+            margin: 0 auto 14px;
+            padding: 8px 0 0;
+            background: linear-gradient(180deg, rgba(23,19,34,0), rgba(23,19,34,.96) 24%);
+        }
+        #screen-chat .input-shell {
+            min-height: 66px;
+            align-items: center;
+        }
+        #screen-chat #chat-input {
+            min-height: 40px;
+            max-height: 112px;
+            overflow-y: auto;
+        }
+        #screen-chat .composer-hint {
+            margin-top: 5px;
+        }
+        @media (max-height: 760px) and (min-width: 681px) {
+            #screen-chat .input-area { margin-bottom: 8px; padding-top: 4px; }
+            #screen-chat .input-shell { min-height: 58px; }
+            #screen-chat #chat-input { min-height: 34px; }
+            #screen-chat .composer-hint { display: none; }
+        }
+        @media (max-width: 680px) {
+            #app { height: 100dvh; min-height: 0; padding: 0; }
+            .app-shell { height: 100%; }
+            .main-panel { padding-bottom: 68px; }
+            .screen#screen-chat { height: 0; }
+            #screen-chat .input-area {
+                width: calc(100% - 26px);
+                margin: 0 auto 10px;
+                padding-top: 5px;
+            }
+            #screen-chat .input-shell { min-height: 60px; }
+        }
+
+
+        /* RÊVE 2.1 — layout stable : la conversation défile, le compositeur reste ancré */
+        html, body { width:100%; height:100%; min-height:0; overflow:hidden; }
+        #app { width:100%; height:100vh; height:100dvh; min-height:0; padding:clamp(8px,1.1vh,14px); overflow:hidden; }
+        .app-shell { width:100%; height:100%; min-height:0; grid-template-rows:minmax(0,1fr); overflow:hidden; }
+        .main-panel { display:flex; flex-direction:column; height:100%; min-height:0; padding:0; overflow:hidden; }
+        .topbar { flex:0 0 auto; }
+        .screen { display:none; flex:1 1 0; min-height:0; height:auto; flex-direction:column; overflow:hidden; }
+        .screen.active { display:flex; }
+        #screen-chat { flex:1 1 0; min-height:0; height:auto; overflow:hidden; }
+        #screen-chat .chat-area { flex:1 1 0; min-height:0; height:auto; overflow-x:hidden; overflow-y:auto; overscroll-behavior:contain; padding:clamp(18px,2.6vh,30px) max(6%,calc((100% - 820px)/2)) 18px; }
+        #screen-chat .input-area { position:relative; z-index:5; flex:0 0 auto; width:min(calc(100% - 52px),900px); max-width:900px; margin:0 auto clamp(10px,1.4vh,16px); padding:0; background:transparent; }
+        #screen-chat .input-shell { min-height:64px; display:flex; align-items:center; gap:11px; padding:10px 12px 10px 14px; border-radius:21px; border:1px solid rgba(190,168,255,.25); background:linear-gradient(135deg,rgba(49,40,70,.97),rgba(31,26,46,.97)); box-shadow:0 16px 42px rgba(0,0,0,.28),0 0 0 1px rgba(179,151,255,.035),inset 0 1px 0 rgba(255,255,255,.07); backdrop-filter:blur(24px); }
+        #screen-chat .input-shell:focus-within { border-color:rgba(190,164,255,.58); box-shadow:0 0 0 4px rgba(149,115,236,.10),0 16px 42px rgba(0,0,0,.28); }
+        #screen-chat #chat-input { min-height:38px; max-height:112px; overflow-y:auto; padding:8px 4px; font-size:14px; }
+        #screen-chat .input-plus { width:38px; height:38px; flex-basis:38px; border-radius:13px; }
+        #screen-chat .send-btn { width:40px; height:40px; flex-basis:40px; border-radius:14px; }
+        #screen-chat .composer-hint { margin:6px 4px 0; font-size:9px; }
+        .list-content { min-height:0; }
+        @media (max-height:760px) and (min-width:681px) {
+          #app { padding:7px; }
+          .topbar { min-height:62px; padding-top:10px; padding-bottom:10px; }
+          #screen-chat .chat-area { padding-top:14px; padding-bottom:8px; }
+          #screen-chat .input-area { margin-bottom:7px; }
+          #screen-chat .input-shell { min-height:56px; }
+          #screen-chat #chat-input { min-height:32px; }
+          #screen-chat .composer-hint { display:none; }
+        }
+        @media (max-width:680px) {
+          #app { height:100vh; height:100dvh; min-height:0; padding:0; }
+          .app-shell { height:100%; grid-template-columns:minmax(0,1fr); border:0; border-radius:0; }
+          .sidebar { display:none; }
+          .main-panel { height:100%; min-height:0; padding:0 0 66px; }
+          .topbar { min-height:60px; padding:10px 15px; }
+          #screen-chat { height:auto; min-height:0; }
+          #screen-chat .chat-area { padding:18px 15px 12px; }
+          #screen-chat .input-area { width:calc(100% - 24px); margin:0 auto 8px; }
+          #screen-chat .input-shell { min-height:58px; padding:8px 9px; gap:7px; border-radius:18px; }
+          #screen-chat #chat-input { min-height:36px; max-height:100px; font-size:13px; }
+          #screen-chat .input-plus { width:35px; height:35px; flex-basis:35px; }
+          #screen-chat .send-btn { width:38px; height:38px; flex-basis:38px; }
+          #screen-chat .composer-hint { display:none; }
+          .mobile-nav { position:absolute; z-index:20; bottom:0; left:0; right:0; }
+          .message { max-width:94%; }
+        }
+        @media (max-width:380px) {
+          #screen-chat .input-area { width:calc(100% - 16px); }
+          #screen-chat .input-shell { gap:5px; padding:7px; }
+          .mobile-nav .nav-item { font-size:7px; }
+        }
+
+    </style>
+</head>
+<body>
+
+    <!-- ========== WELCOME ========== -->
+    <div id="welcome">
+        <div class="welcome-content">
+            <div class="welcome-hello" id="hello-text"></div>
+            <div class="welcome-bienvenue" id="bienvenue-text"></div>
+            <div class="welcome-text" id="desc-text"></div>
+            <button class="welcome-btn" id="welcome-btn" onclick="startApp()">Continuer</button>
+        </div>
+    </div>
+
+
+    <!-- ========== APP ========== -->
+    <div id="app">
+      <div class="app-shell">
+        <aside class="sidebar">
+          <div class="brand-row">
+            <span class="brand-orb"></span>
+            <div><div class="brand-name">Rêve<span>.</span></div><span class="brand-caption">Intelligence personnelle</span></div>
+          </div>
+          <button class="new-chat-btn" onclick="createNewConversation()">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 5v14M5 12h14"/></svg>
+            Nouvelle conversation
+          </button>
+          <div class="side-label">Espace</div>
+          <nav class="side-nav">
+            <button class="nav-item active" onclick="switchScreen('chat')" data-screen="chat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M20 11.5a7.5 7.5 0 0 1-7.5 7.5H5l-1 2v-5.5A7.5 7.5 0 1 1 20 11.5Z"/></svg>Conversation</button>
+            <button class="nav-item" onclick="switchScreen('tasks')" data-screen="tasks"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M9 6h11M9 12h11M9 18h11"/><path d="m3 6 1.3 1.3L6.5 5M3 12l1.3 1.3L6.5 11M3 18l1.3 1.3L6.5 17"/></svg>Tâches</button>
+            <button class="nav-item" onclick="switchScreen('notes')" data-screen="notes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M6 3h9l4 4v14H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Z"/><path d="M14 3v5h5M8 13h8M8 17h6"/></svg>Notes</button>
+            <button class="nav-item" onclick="switchScreen('projects')" data-screen="projects"><span class="nav-symbol">◇</span>Projets</button>
+            <button class="nav-item" onclick="switchScreen('memory')" data-screen="memory"><span class="nav-symbol">✧</span>Mémoire</button>
+            <button class="nav-item" onclick="switchScreen('history')" data-screen="history"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Historique</button>
+          </nav>
+          <div class="side-label">Conversations récentes</div>
+          <div class="recent-list" id="recent-list"><div class="recent-item">Tes échanges apparaîtront ici</div></div>
+          <div class="sidebar-spacer"></div>
+          <div class="sidebar-bottom">
+            <button class="account-button" onclick="switchScreen('profile')">
+              <span class="account-avatar" id="account-avatar">R</span>
+              <span class="account-meta"><span class="account-name" id="account-name">Invité</span><span class="account-state" id="account-state">Espace local</span></span>
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#a69db8" stroke-width="1.7"><path d="m9 18 6-6-6-6"/></svg>
+            </button>
+          </div>
+        </aside>
+
+        <main class="main-panel">
+          <header class="topbar">
+            <div><div class="topbar-kicker">TON ESPACE DE RÉFLEXION</div><div class="topbar-title" id="screen-heading">Conversation</div></div>
+            <div class="topbar-actions">
+              <div class="ai-status" id="ai-status"><span class="ai-status-dot"></span><span id="ai-status-label">Moteur local en attente</span></div>
+              <button class="top-icon" onclick="createNewConversation()" title="Nouvelle conversation"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 5v14M5 12h14"/></svg></button>
+            </div>
+          </header>
+
+          <section class="screen active" id="screen-chat">
+            <div class="chat-area" id="chat-area">
+              <div class="empty-state" id="empty-state">
+                <div class="hero-orb-wrap"><div class="hero-orb"></div></div>
+                <div class="empty-eyebrow">Rêve · à ton écoute</div>
+                <h1 id="welcome-greeting">Que souhaites-tu explorer ?</h1>
+                <p>Une idée, une question, un projet ou simplement une envie de comprendre. Nous pouvons commencer ici.</p>
+                <div class="suggestion-grid">
+                  <button class="suggestion" onclick="usePrompt('Aide-moi à organiser mes idées et mes priorités.')"><span class="suggestion-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 5h16M4 12h10M4 19h7"/><path d="m17 15 3 3 3-3"/></svg></span><span><strong>Organiser mes idées</strong><small>Clarifier et structurer</small></span></button>
+                  <button class="suggestion" onclick="usePrompt('Explique-moi un sujet de manière simple et approfondie.')"><span class="suggestion-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 4.2 1.8c-1.1 1-1.7 1.4-1.7 3.2M12 17.5v.1"/></svg></span><span><strong>Comprendre un sujet</strong><small>Apprendre à mon rythme</small></span></button>
+                  <button class="suggestion" onclick="usePrompt('Aide-moi à écrire un texte clair et naturel.')"><span class="suggestion-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="m4 17 10-10 4 4L8 21H4v-4Z"/><path d="m12 9 4 4"/><path d="M14 4h6M17 1v6"/></svg></span><span><strong>Écrire et créer</strong><small>Donner forme à une idée</small></span></button>
+                  <button class="suggestion" onclick="usePrompt('Aide-moi à réfléchir à un projet et à construire un plan.')"><span class="suggestion-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 19V5m0 14h17"/><path d="m7 15 4-4 3 2 6-7"/></svg></span><span><strong>Faire avancer un projet</strong><small>Passer de l'idée au plan</small></span></button>
+                </div>
+              </div>
+            </div>
+            <div class="input-area">
+              <div class="attach-menu" id="attach-menu" hidden>
+                <button onclick="document.getElementById('file-input').click()"><span>＋</span> Joindre un fichier texte</button>
+                <button onclick="showToast('Les notes seront connectées au moteur dans une prochaine étape.')"><span>✎</span> Créer une note</button>
+              </div>
+              <input id="file-input" type="file" accept=".txt,.md,.csv,.json" hidden onchange="readTextAttachment(this)">
+              <div class="input-shell">
+                <button class="input-plus" onclick="toggleAttachMenu()" title="Ajouter"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 5v14M5 12h14"/></svg></button>
+                <textarea id="chat-input" rows="1" maxlength="8000" placeholder="Écris à Rêve…" onkeydown="handleComposerKey(event)" oninput="resizeComposer(this)"></textarea>
+                <button class="send-btn" id="send-btn" onclick="sendMessage()" title="Envoyer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></button>
+              </div>
+              <div class="composer-hint">Rêve utilise un modèle local sur cet appareil · Tes échanges restent sur ton ordinateur.</div>
+            </div>
+          </section>
+
+          <section class="screen" id="screen-tasks">
+            <div class="list-content"><div class="page-intro"><div class="eyebrow">ESPACE PERSONNEL</div><h2>Tâches</h2><p>Organise tes priorités et suis leur avancement.</p></div>
+              <form class="workspace-form" onsubmit="createTask(event)"><input id="task-title" maxlength="180" required placeholder="Quelle est la prochaine tâche ?"><input id="task-details" maxlength="1000" placeholder="Détail (facultatif)"><div class="form-row"><select id="task-priority"><option value="normale">Priorité normale</option><option value="haute">Priorité haute</option><option value="basse">Priorité basse</option></select><input id="task-date" type="date"><button class="primary-action" type="submit">Ajouter la tâche</button></div></form>
+              <div class="workspace-list" id="tasks-list"><div class="workspace-empty">Tes tâches apparaîtront ici.</div></div>
+            </div>
+          </section>
+          <section class="screen" id="screen-notes">
+            <div class="list-content"><div class="page-intro"><div class="eyebrow">ESPACE PERSONNEL</div><h2>Notes</h2><p>Conserve tes idées et retrouve-les quand tu en as besoin.</p></div>
+              <form class="workspace-form" onsubmit="createNote(event)"><input id="note-title" maxlength="180" required placeholder="Titre de la note"><textarea id="note-content" maxlength="30000" required placeholder="Écris ton idée, tes informations ou tes réflexions…"></textarea><button class="primary-action" type="submit">Enregistrer la note</button></form>
+              <div class="workspace-list" id="notes-list"><div class="workspace-empty">Tes notes apparaîtront ici.</div></div>
+            </div>
+          </section>
+          <section class="screen" id="screen-projects">
+            <div class="list-content"><div class="page-intro"><div class="eyebrow">ESPACE DE CRÉATION</div><h2>Projets</h2><p>Regroupe tes objectifs et garde une vue claire sur chaque projet.</p></div>
+              <form class="workspace-form" onsubmit="createProject(event)"><input id="project-name" maxlength="100" required placeholder="Nom du projet"><textarea id="project-description" maxlength="1500" placeholder="Description et objectif du projet"></textarea><button class="primary-action" type="submit">Créer le projet</button></form>
+              <div class="workspace-list" id="projects-list"><div class="workspace-empty">Tes projets apparaîtront ici.</div></div>
+            </div>
+          </section>
+          <section class="screen" id="screen-memory">
+            <div class="list-content"><div class="page-intro"><div class="eyebrow">MÉMOIRE CONTRÔLABLE</div><h2>Mémoire de Rêve</h2><p>Ajoute uniquement les informations que tu souhaites que Rêve réutilise. Tu peux les modifier ou les supprimer à tout moment.</p></div>
+              <form class="workspace-form" onsubmit="saveMemory(event)"><input id="memory-category" maxlength="40" placeholder="Catégorie (ex. Préférence, Projet)" value="Personnel"><textarea id="memory-text" maxlength="4000" required placeholder="Que souhaites-tu que Rêve retienne ?"></textarea><button class="primary-action" type="submit">Enregistrer dans ma mémoire</button></form>
+              <div class="workspace-list" id="memory-list"><div class="workspace-empty">Aucun souvenir enregistré.</div></div>
+              <div class="knowledge-panel"><div class="knowledge-heading"><div><strong>Documents de référence</strong><p>Ajoute des fichiers texte pour permettre à Rêve d'en retrouver des passages localement.</p></div><label class="primary-action file-action">Ajouter un document<input type="file" accept=".txt,.md,.csv,.json" onchange="saveKnowledgeFile(this)" hidden></label></div><div id="knowledge-list" class="workspace-list"></div></div>
+            </div>
+          </section>
+          <section class="screen" id="screen-history">
+            <div class="list-content"><div class="page-intro"><div class="eyebrow">ESPACE PERSONNEL</div><h2>Historique</h2><p>Retrouve tes conversations enregistrées sur cet appareil.</p></div><div class="history-list" id="history-list"><div class="card"><div class="card-sub">Aucune conversation enregistrée pour le moment.</div></div></div></div>
+          </section>
+
+          <section class="screen" id="screen-profile">
+            <div class="list-content">
+              <div class="page-intro"><div class="eyebrow">TON ESPACE</div><h2>Profil & paramètres</h2><p>Les préférences de ton espace Rêve.</p></div>
+              <div class="profile-card"><div class="profile-avatar" id="profile-avatar">R</div><div><div class="profile-name" id="profile-name">Invité</div><div class="profile-sub" id="profile-email">Profil local sur cet appareil</div></div></div>
+              <div class="settings-list">
+                <div class="settings-item"><span>État de l'intelligence</span><span class="settings-value" id="profile-ai-state">Moteur à installer</span></div>
+                <div class="settings-item"><span>Modèle local</span><span class="settings-value">Qwen3 · 1.7B</span></div>
+                <div class="settings-item"><span>Confidentialité</span><span class="settings-value">Traitement local</span></div>
+                <div class="settings-item"><span>Identité</span><span class="settings-value">Rêve · intelligence personnelle</span></div>
+                <div class="settings-item"><span>Évolution</span><span class="settings-value">Retours enregistrés localement</span></div>
+                <div class="settings-item"><span>Session</span><button onclick="logoutOrGuest()" id="logout-button">Quitter le profil</button></div>
+              </div>
+            </div>
+          </section>
+        </main>
+
+        <nav class="mobile-nav">
+          <button class="nav-item active" onclick="switchScreen('chat')" data-screen="chat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M20 11.5a7.5 7.5 0 0 1-7.5 7.5H5l-1 2v-5.5A7.5 7.5 0 1 1 20 11.5Z"/></svg>Chat</button>
+          <button class="nav-item" onclick="switchScreen('tasks')" data-screen="tasks"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M9 6h11M9 12h11M9 18h11M3 6l2 2 3-3M3 12l2 2 3-3"/></svg>Tâches</button>
+          <button class="nav-item" onclick="switchScreen('notes')" data-screen="notes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M6 3h9l4 4v14H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Z"/><path d="M14 3v5h5"/></svg>Notes</button>
+          <button class="nav-item" onclick="switchScreen('projects')" data-screen="projects"><span class="nav-symbol">◇</span>Projets</button>
+          <button class="nav-item" onclick="switchScreen('memory')" data-screen="memory"><span class="nav-symbol">✧</span>Mémoire</button>
+
+          <button class="nav-item" onclick="switchScreen('history')" data-screen="history"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Historique</button>
+          <button class="nav-item" onclick="switchScreen('profile')" data-screen="profile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>Profil</button>
+        </nav>
+      </div>
+
+      <section class="auth-screen" id="auth-screen" hidden>
+        <div class="auth-visual">
+          <div class="auth-brand"><span class="brand-orb"></span>Rêve<span style="opacity:.7">.</span></div>
+          <div class="auth-orb-large"></div>
+          <div class="auth-visual-copy"><h1>Un espace à ton image.</h1><p>Réfléchis, imagine, apprends et fais avancer tes idées avec une intelligence qui fonctionne directement sur ton appareil.</p></div>
+          <div class="auth-foot">Rêve · Une intelligence personnelle et locale</div>
+        </div>
+        <div class="auth-side">
+          <div class="auth-card">
+            <div class="auth-overline">BIENVENUE DANS RÊVE</div>
+            <h2 id="auth-title">Content de te revoir.</h2>
+            <p class="auth-description" id="auth-description">Connecte-toi à ton espace personnel pour retrouver tes échanges.</p>
+            <div class="auth-tabs"><button type="button" class="auth-tab active" id="login-tab" onclick="setAuthMode('login')">Connexion</button><button type="button" class="auth-tab" id="register-tab" onclick="setAuthMode('register')">Créer un compte</button></div>
+            <form id="auth-form" onsubmit="submitAuth(event)">
+              <div class="auth-field" id="auth-name-wrap" hidden><label for="auth-name">Nom affiché</label><input id="auth-name" type="text" maxlength="36" autocomplete="name" placeholder="Comment t'appeler ?"></div>
+              <div class="auth-field"><label for="auth-email">Adresse e-mail</label><input id="auth-email" type="email" maxlength="160" required autocomplete="email" placeholder="toi@exemple.com"></div>
+              <div class="auth-field"><label for="auth-password">Mot de passe</label><input id="auth-password" type="password" minlength="10" maxlength="128" required autocomplete="current-password" placeholder="10 caractères minimum"></div>
+              <div class="auth-error" id="auth-error" aria-live="polite"></div>
+              <button class="auth-submit" id="auth-submit" type="submit">Se connecter</button>
+            </form>
+            <div class="auth-divider">OU</div>
+            <button class="guest-btn" onclick="enterAsGuest()">Continuer sans compte</button>
+            <p class="auth-legal">Les comptes et conversations sont enregistrés localement sur cet ordinateur. Aucun compte cloud ni service d'IA externe n'est utilisé.</p>
+          </div>
+        </div>
+      </section>
+    </div>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <script>
+        // RÊVE — client relié à Rêve Core et au modèle local Qwen3.
+        // L'introduction cinématique ci-dessous conserve son texte et son rythme d'origine.
+        let currentConversationId = null;
+        let currentProfile = { name: 'Invité', email: '', guest: true };
+        let aiStatus = { available: false, model: 'qwen3:1.7b' };
+        let toastTimer = null;
+        let bootInProgress = false;
+        let messageInProgress = false;
+        const guestStorageKey = 'reve_guest_id_v1';
+        const guestId = (() => {
+            let id = localStorage.getItem(guestStorageKey);
+            if (!id) {
+                id = (crypto.randomUUID ? crypto.randomUUID() : 'guest-' + Date.now() + '-' + Math.random().toString(16).slice(2));
+                localStorage.setItem(guestStorageKey, id);
+            }
+            return id;
+        })();
+
+        // ========== INTRODUCTION CINÉMATIQUE — CONSERVÉE ==========
+        function typeWriter(element, text, speed, callback) {
+            let i = 0;
+            element.innerHTML = '';
+            const cursor = document.createElement('span');
+            cursor.className = 'cursor';
+            element.appendChild(cursor);
+            function type() {
+                if (i < text.length) {
+                    if (text.substring(i, i + 4) === '<br>') {
+                        cursor.remove();
+                        element.innerHTML += '<br>';
+                        element.appendChild(cursor);
+                        i += 4;
+                    } else {
+                        cursor.insertAdjacentText('beforebegin', text.charAt(i));
+                        i++;
+                    }
+                    setTimeout(type, speed);
+                } else {
+                    cursor.remove();
+                    if (callback) callback();
+                }
+            }
+            type();
+        }
+
+        window.addEventListener('DOMContentLoaded', () => {
+            const hello = document.getElementById('hello-text');
+            const bienvenue = document.getElementById('bienvenue-text');
+            const desc = document.getElementById('desc-text');
+            const btn = document.getElementById('welcome-btn');
+            setTimeout(() => {
+                typeWriter(hello, 'Bonjour', 140, () => {
+                    setTimeout(() => {
+                        typeWriter(bienvenue, 'Bienvenue.', 120, () => {
+                            setTimeout(() => {
+                                typeWriter(desc, 'Je suis Rêve.<br>Je suis là pour t’accompagner<br>avec clarté et précision.', 45, () => {
+                                    setTimeout(() => btn.classList.add('show'), 400);
+                                });
+                            }, 500);
+                        });
+                    }, 400);
+                });
+            }, 600);
+        });
+
+        function startApp() {
+            const welcome = document.getElementById('welcome');
+            if (welcome.classList.contains('hide')) return;
+            welcome.classList.add('hide');
+            setTimeout(() => {
+                welcome.style.display = 'none';
+                document.getElementById('app').classList.add('active');
+                bootApp();
+            }, 1200);
+        }
+
+        // ========== API LOCALE ==========
+        async function api(path, options = {}) {
+            const headers = new Headers(options.headers || {});
+            headers.set('X-Reve-Guest', guestId);
+            if (options.body && !headers.has('Content-Type')) headers.set('Content-Type', 'application/json');
+            let response;
+            try {
+                response = await fetch(path, { ...options, headers, credentials: 'same-origin' });
+            } catch (_) {
+                throw new Error('Le serveur Rêve est arrêté. Ferme puis relance DEMARRER-REVE.bat.');
+            }
+            const payload = await response.json().catch(() => ({}));
+            if (!response.ok) {
+                const error = new Error(payload.error || 'Une erreur est survenue dans Rêve Core.');
+                error.status = response.status;
+                error.details = payload;
+                throw error;
+            }
+            return payload;
+        }
+
+        async function bootApp() {
+            if (bootInProgress) return;
+            bootInProgress = true;
+            try {
+                const profile = await api('/api/auth/me');
+                if (profile && profile.user) {
+                    currentProfile = { ...profile.user, guest: false };
+                    await enterApp();
+                } else {
+                    document.getElementById('auth-screen').hidden = false;
+                    setAuthMode('login');
+                    await updateAIStatus();
+                }
+            } catch (error) {
+                showToast(error.message);
+                document.getElementById('auth-screen').hidden = false;
+                setAuthMode('login');
+                await updateAIStatus();
+            } finally {
+                bootInProgress = false;
+            }
+        }
+
+        // ========== COMPTES LOCAUX ==========
+        function setAuthMode(mode) {
+            const register = mode === 'register';
+            document.getElementById('login-tab').classList.toggle('active', !register);
+            document.getElementById('register-tab').classList.toggle('active', register);
+            document.getElementById('auth-name-wrap').hidden = !register;
+            document.getElementById('auth-name').required = register;
+            document.getElementById('auth-password').autocomplete = register ? 'new-password' : 'current-password';
+            document.getElementById('auth-title').textContent = register ? 'Créons ton espace.' : 'Content de te revoir.';
+            document.getElementById('auth-description').textContent = register
+                ? 'Choisis tes informations. Ton espace restera enregistré sur cet appareil.'
+                : 'Connecte-toi à ton espace personnel pour retrouver tes échanges.';
+            document.getElementById('auth-submit').textContent = register ? 'Créer mon espace' : 'Se connecter';
+            document.getElementById('auth-error').textContent = '';
+            document.getElementById('auth-form').dataset.mode = mode;
+        }
+
+        async function submitAuth(event) {
+            event.preventDefault();
+            const form = document.getElementById('auth-form');
+            const mode = form.dataset.mode || 'login';
+            const button = document.getElementById('auth-submit');
+            const errorNode = document.getElementById('auth-error');
+            const payload = {
+                email: document.getElementById('auth-email').value.trim(),
+                password: document.getElementById('auth-password').value
+            };
+            if (mode === 'register') payload.name = document.getElementById('auth-name').value.trim();
+            button.disabled = true;
+            button.textContent = mode === 'register' ? 'Création…' : 'Connexion…';
+            errorNode.textContent = '';
+            try {
+                const result = await api('/api/auth/' + (mode === 'register' ? 'register' : 'login'), {
+                    method: 'POST', body: JSON.stringify(payload)
+                });
+                currentProfile = { ...result.user, guest: false };
+                form.reset();
+                await enterApp();
+            } catch (error) {
+                errorNode.textContent = error.message;
+            } finally {
+                button.disabled = false;
+                button.textContent = mode === 'register' ? 'Créer mon espace' : 'Se connecter';
+            }
+        }
+
+        async function enterAsGuest() {
+            currentProfile = { name: 'Invité', email: '', guest: true };
+            await enterApp();
+        }
+
+        async function enterApp() {
+            document.getElementById('auth-screen').hidden = true;
+            document.getElementById('account-name').textContent = currentProfile.name || 'Invité';
+            document.getElementById('account-avatar').textContent = (currentProfile.name || 'R').trim().charAt(0).toUpperCase();
+            document.getElementById('profile-name').textContent = currentProfile.name || 'Invité';
+            document.getElementById('profile-avatar').textContent = (currentProfile.name || 'R').trim().charAt(0).toUpperCase();
+            document.getElementById('profile-email').textContent = currentProfile.guest ? 'Profil invité · données locales' : currentProfile.email;
+            document.getElementById('account-state').textContent = currentProfile.guest ? 'Espace invité · local' : 'Compte local';
+            document.getElementById('logout-button').textContent = currentProfile.guest ? 'Revenir à la connexion' : 'Se déconnecter';
+            switchScreen('chat');
+            await updateAIStatus();
+            await Promise.all(['tasks','notes','projects','memory'].map(loadWorkspace));
+            const data = await api('/api/conversations');
+            const conversations = data.conversations || [];
+            if (conversations.length) {
+                await loadConversation(conversations[0].id);
+            } else {
+                await createNewConversation();
+            }
+        }
+
+        async function logoutOrGuest() {
+            if (!currentProfile.guest) {
+                try { await api('/api/auth/logout', { method: 'POST', body: '{}' }); } catch (_) { }
+            }
+            currentProfile = { name: 'Invité', email: '', guest: true };
+            currentConversationId = null;
+            document.getElementById('auth-screen').hidden = false;
+            setAuthMode('login');
+            showToast('Session locale terminée.');
+        }
+
+        // ========== ÉTAT DU CERVEAU IA ==========
+        async function updateAIStatus() {
+            try {
+                aiStatus = await api('/api/status');
+            } catch (_) {
+                aiStatus = { available: false, ollamaRunning: false, modelInstalled: false, model: 'qwen3:1.7b' };
+            }
+            const pill = document.getElementById('ai-status');
+            pill.classList.toggle('ready', !!aiStatus.available);
+            const label = document.getElementById('ai-status-label');
+            const profileState = document.getElementById('profile-ai-state');
+            if (aiStatus.available) {
+                label.textContent = 'IA locale prête';
+                profileState.textContent = 'Connectée · Qwen3 local';
+            } else if (!aiStatus.ollamaRunning) {
+                label.textContent = 'Moteur à démarrer';
+                profileState.textContent = 'Ollama non démarré';
+            } else {
+                label.textContent = 'Modèle à installer';
+                profileState.textContent = 'Qwen3 à télécharger';
+            }
+        }
+
+        // ========== CONVERSATIONS ==========
+        async function refreshConversationLists() {
+            const data = await api('/api/conversations');
+            const conversations = data.conversations || [];
+            const recent = document.getElementById('recent-list');
+            const history = document.getElementById('history-list');
+            recent.innerHTML = '';
+            history.innerHTML = '';
+            if (!conversations.length) {
+                recent.innerHTML = '<div class="recent-item">Tes échanges apparaîtront ici</div>';
+                history.innerHTML = '<div class="card"><div class="card-sub">Aucune conversation enregistrée pour le moment.</div></div>';
+                return;
+            }
+            conversations.forEach(conversation => {
+                const item = document.createElement('button');
+                item.type = 'button';
+                item.className = 'recent-item' + (conversation.id === currentConversationId ? ' active' : '');
+                item.textContent = conversation.title || 'Nouvelle conversation';
+                item.title = item.textContent;
+                item.onclick = () => loadConversation(conversation.id);
+                recent.appendChild(item);
+
+                const row = document.createElement('button');
+                row.type = 'button';
+                row.className = 'history-row';
+                row.onclick = () => loadConversation(conversation.id);
+                row.innerHTML = '<span class="history-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M20 11.5a7.5 7.5 0 0 1-7.5 7.5H5l-1 2v-5.5A7.5 7.5 0 1 1 20 11.5Z"/></svg></span><span class="history-meta"><span class="history-title"></span><span class="history-sub"></span></span><span style="color:#8e82a6">›</span>';
+                row.querySelector('.history-title').textContent = conversation.title || 'Nouvelle conversation';
+                row.querySelector('.history-sub').textContent = new Date(conversation.updatedAt).toLocaleString('fr-FR', { dateStyle: 'medium', timeStyle: 'short' });
+                history.appendChild(row);
+            });
+        }
+
+        async function createNewConversation() {
+            const button = document.querySelector('.new-chat-btn');
+            if (button) button.disabled = true;
+            try {
+                const data = await api('/api/conversations', {
+                    method: 'POST', body: JSON.stringify({ title: 'Nouvelle conversation' })
+                });
+                if (!data.conversation || !data.conversation.id) throw new Error('Rêve Core n’a pas créé la conversation.');
+                currentConversationId = data.conversation.id;
+                switchScreen('chat');
+                renderEmptyState();
+                await refreshConversationLists();
+                const input = document.getElementById('chat-input');
+                if (input) input.focus();
+                return true;
+            } catch (error) {
+                showToast(error.message);
+                return false;
+            } finally {
+                if (button) button.disabled = false;
+            }
+        }
+
+        async function loadConversation(id) {
+            try {
+                const data = await api('/api/conversations/' + encodeURIComponent(id));
+                if (!data.conversation) throw new Error('Cette conversation est introuvable.');
+                currentConversationId = id;
+                switchScreen('chat');
+                const area = document.getElementById('chat-area');
+                area.innerHTML = '';
+                const messages = data.conversation.messages || [];
+                if (!messages.length) renderEmptyState();
+                else messages.forEach(message => renderMessage(message.role, message.content));
+                area.scrollTop = area.scrollHeight;
+                await refreshConversationLists();
+            } catch (error) {
+                showToast(error.message);
+            }
+        }
+
+        function renderEmptyState() {
+            const area = document.getElementById('chat-area');
+            area.innerHTML = '';
+            const node = document.createElement('div');
+            node.className = 'empty-state';
+            node.id = 'empty-state';
+            node.innerHTML = '<div class="hero-orb-wrap"><div class="hero-orb"></div></div><div class="empty-eyebrow">Rêve · à ton écoute</div><h1>Que souhaites-tu explorer ?</h1><p>Une idée, une question, un projet ou simplement une envie de comprendre. Nous pouvons commencer ici.</p><div class="suggestion-grid"><button class="suggestion" onclick="usePrompt(\'Aide-moi à organiser mes idées et mes priorités.\')"><span class="suggestion-icon">✧</span><span><strong>Organiser mes idées</strong><small>Clarifier et structurer</small></span></button><button class="suggestion" onclick="usePrompt(\'Explique-moi un sujet de manière simple et approfondie.\')"><span class="suggestion-icon">◎</span><span><strong>Comprendre un sujet</strong><small>Apprendre à mon rythme</small></span></button></div>';
+            area.appendChild(node);
+        }
+
+        function renderMessage(role, content) {
+            const area = document.getElementById('chat-area');
+            const empty = document.getElementById('empty-state');
+            if (empty) empty.remove();
+            const article = document.createElement('article');
+            article.className = 'message ' + (role === 'user' ? 'user' : 'assistant');
+            const avatar = document.createElement('div');
+            avatar.className = 'message-avatar';
+            avatar.textContent = role === 'user' ? (currentProfile.name || 'M').charAt(0).toUpperCase() : 'R';
+            const body = document.createElement('div');
+            body.className = 'message-content';
+            if (role !== 'user') {
+                const label = document.createElement('div');
+                label.className = 'message-label';
+                label.textContent = 'Rêve';
+                body.appendChild(label);
+            }
+            const text = document.createElement('div');
+            text.textContent = content;
+            body.appendChild(text);
+            if (role !== 'user') { const feedback=document.createElement('div'); feedback.className='answer-feedback'; const good=document.createElement('button');good.type='button';good.textContent='Utile';good.onclick=()=>rateLastAnswer('useful'); const bad=document.createElement('button');bad.type='button';bad.textContent='À améliorer';bad.onclick=()=>rateLastAnswer('not-useful');feedback.append(good,bad);body.appendChild(feedback); }
+            article.append(avatar, body);
+            area.appendChild(article);
+            area.scrollTop = area.scrollHeight;
+            return article;
+        }
+
+        // ========== CONVERSATION AVEC LE VRAI MODÈLE LOCAL ==========
+        async function sendMessage() {
+            if (messageInProgress) return;
+            const input = document.getElementById('chat-input');
+            const message = input.value.trim();
+            if (!message) return;
+            messageInProgress = true;
+            const sendButton = document.getElementById('send-btn');
+            sendButton.disabled = true;
+            try {
+                if (!currentConversationId) {
+                    const created = await createNewConversation();
+                    if (!created || !currentConversationId) throw new Error('Impossible de créer une conversation. Réessaie.');
+                }
+                input.value = '';
+                resizeComposer(input);
+                renderMessage('user', message);
+                const area = document.getElementById('chat-area');
+                const typing = document.createElement('div');
+                typing.className = 'typing';
+                typing.innerHTML = '<span></span><span></span><span></span>';
+                typing.setAttribute('aria-label', 'Rêve réfléchit');
+                area.appendChild(typing);
+                area.scrollTop = area.scrollHeight;
+                try {
+                    const result = await api('/api/chat', {
+                        method: 'POST',
+                        body: JSON.stringify({ conversationId: currentConversationId, message })
+                    });
+                    typing.remove();
+                    renderMessage('assistant', result.reply);
+                    await refreshConversationLists();
+                    await updateAIStatus();
+                } catch (error) {
+                    typing.remove();
+                    let explanation = error.message;
+                    if (error.status === 503) {
+                        explanation = !error.details?.ollamaRunning
+                            ? 'Le service IA local n’est pas lancé. Ferme puis lance INSTALLER-MOTEUR-IA.bat, puis relance Rêve.'
+                            : 'Le modèle Qwen3 n’est pas installé. Lance INSTALLER-MOTEUR-IA.bat dans le dossier de Rêve pour télécharger son cerveau local.';
+                    }
+                    renderMessage('assistant', explanation);
+                }
+            } catch (error) {
+                showToast(error.message);
+            } finally {
+                messageInProgress = false;
+                sendButton.disabled = false;
+                input.focus();
+            }
+        }
+
+        function usePrompt(text) {
+            const input = document.getElementById('chat-input');
+            input.value = text;
+            input.focus();
+            resizeComposer(input);
+        }
+        function handleComposerKey(event) {
+            if (event.key === 'Enter' && !event.shiftKey) {
+                event.preventDefault();
+                sendMessage();
+            }
+        }
+        function resizeComposer(input) {
+            input.style.height = 'auto';
+            input.style.height = Math.min(input.scrollHeight, 160) + 'px';
+        }
+        function toggleAttachMenu() {
+            const menu = document.getElementById('attach-menu');
+            menu.hidden = !menu.hidden;
+        }
+        async function readTextAttachment(input) {
+            const file = input.files && input.files[0];
+            if (!file) return;
+            if (file.size > 1024 * 1024) {
+                showToast('Fichier trop volumineux : limite de 1 Mo.');
+                input.value = '';
+                return;
+            }
+            try {
+                const content = await file.text();
+                usePrompt('Voici le contenu du fichier « ' + file.name + ' » :\n\n' + content.slice(0, 30000));
+                showToast('Contenu ajouté au message.');
+            } catch (_) {
+                showToast('Impossible de lire ce fichier.');
+            }
+            input.value = '';
+            document.getElementById('attach-menu').hidden = true;
+        }
+        function switchScreen(name) {
+            document.querySelectorAll('.screen').forEach(screen => screen.classList.toggle('active', screen.id === 'screen-' + name));
+            document.querySelectorAll('.nav-item[data-screen]').forEach(button => button.classList.toggle('active', button.dataset.screen === name));
+            const headings = { chat: 'Conversation', tasks: 'Tâches', notes: 'Notes', projects: 'Projets', memory: 'Mémoire', history: 'Historique', profile: 'Profil & paramètres' };
+            const heading = document.getElementById('screen-heading');
+            if (heading) heading.textContent = headings[name] || 'Rêve';
+            if (name === 'history') refreshConversationLists().catch(error => showToast(error.message));
+            if (['tasks','notes','projects','memory'].includes(name)) loadWorkspace(name).catch(error => showToast(error.message));
+        }
+        // ========== ESPACE DE TRAVAIL, MÉMOIRE ET CONNAISSANCES LOCALES ==========
+        const workspaceRoutes = { tasks:'/api/tasks', notes:'/api/notes', projects:'/api/projects', memory:'/api/memories' };
+        function makeWorkspaceCard(title, description, meta, actions) {
+            const card=document.createElement('article'); card.className='workspace-card';
+            const top=document.createElement('div'); top.className='workspace-card-top';
+            const heading=document.createElement('strong'); heading.textContent=title; top.appendChild(heading);
+            if(meta){const badge=document.createElement('span');badge.className='workspace-badge';badge.textContent=meta;top.appendChild(badge)}
+            const body=document.createElement('p');body.textContent=description||'';card.append(top,body);
+            const footer=document.createElement('div');footer.className='workspace-actions'; actions.forEach(a=>footer.appendChild(a));card.appendChild(footer);return card;
+        }
+        function actionButton(label, handler, subtle=false) { const b=document.createElement('button');b.type='button';b.className=subtle?'quiet-action':'mini-action';b.textContent=label;b.addEventListener('click',handler);return b; }
+        async function loadWorkspace(name) {
+            const endpoint=workspaceRoutes[name]; if(!endpoint)return;
+            const data=await api(endpoint); const items=data.items||[];
+            const target=document.getElementById(name==='tasks'?'tasks-list':name==='notes'?'notes-list':name==='projects'?'projects-list':'memory-list');
+            if(!target)return; target.innerHTML='';
+            if(!items.length){const empty=document.createElement('div');empty.className='workspace-empty';empty.textContent=({tasks:'Aucune tâche pour le moment. Ajoute ta première priorité.',notes:'Aucune note enregistrée.',projects:'Aucun projet créé.',memory:'Aucun souvenir enregistré. Rêve ne conserve rien ici sans ton accord.'})[name];target.appendChild(empty);}
+            items.forEach(item=>{
+                let card;
+                if(name==='tasks'){
+                    card=makeWorkspaceCard(item.title,item.details, item.done?'Terminée':('Priorité '+item.priority),[]);
+                    card.classList.toggle('is-done',!!item.done);
+                    if(item.dueDate){const due=document.createElement('small');due.className='workspace-date';due.textContent='Échéance : '+item.dueDate;card.querySelector('p').append(' ',due)}
+                    card.querySelector('.workspace-actions').append(actionButton(item.done?'Marquer à faire':'Terminer',async()=>{await api(endpoint+'/'+item.id,{method:'PATCH',body:JSON.stringify({done:!item.done})});loadWorkspace(name)}),actionButton('Supprimer',async()=>{if(confirm('Supprimer cette tâche ?')){await api(endpoint+'/'+item.id,{method:'DELETE'});loadWorkspace(name)}},true));
+                } else if(name==='notes'){
+                    card=makeWorkspaceCard(item.title,item.content,new Date(item.updatedAt).toLocaleDateString('fr-FR'),[]);
+                    card.querySelector('.workspace-actions').append(actionButton('Supprimer',async()=>{if(confirm('Supprimer cette note ?')){await api(endpoint+'/'+item.id,{method:'DELETE'});loadWorkspace(name)}},true));
+                } else if(name==='projects'){
+                    card=makeWorkspaceCard(item.name,item.description,item.status,[]);
+                    card.querySelector('.workspace-actions').append(actionButton(item.status==='Terminé'?'Réactiver':'Marquer terminé',async()=>{await api(endpoint+'/'+item.id,{method:'PATCH',body:JSON.stringify({status:item.status==='Terminé'?'Actif':'Terminé'})});loadWorkspace(name)}),actionButton('Supprimer',async()=>{if(confirm('Supprimer ce projet ?')){await api(endpoint+'/'+item.id,{method:'DELETE'});loadWorkspace(name)}},true));
+                } else {
+                    card=makeWorkspaceCard(item.text,item.category||'Personnel',new Date(item.createdAt).toLocaleDateString('fr-FR'),[]);
+                    card.querySelector('.workspace-actions').append(actionButton('Supprimer ce souvenir',async()=>{if(confirm('Supprimer ce souvenir de la mémoire de Rêve ?')){await api(endpoint+'/'+item.id,{method:'DELETE'});loadWorkspace(name)}},true));
+                }
+                target.appendChild(card);
+            });
+            if(name==='memory')loadKnowledge();
+        }
+        async function createTask(event){event.preventDefault();const title=document.getElementById('task-title').value.trim();if(!title)return;await api('/api/tasks',{method:'POST',body:JSON.stringify({title,details:document.getElementById('task-details').value,priority:document.getElementById('task-priority').value,dueDate:document.getElementById('task-date').value})});event.target.reset();loadWorkspace('tasks');showToast('Tâche enregistrée.');}
+        async function createNote(event){event.preventDefault();await api('/api/notes',{method:'POST',body:JSON.stringify({title:document.getElementById('note-title').value,content:document.getElementById('note-content').value})});event.target.reset();loadWorkspace('notes');showToast('Note enregistrée localement.');}
+        async function createProject(event){event.preventDefault();await api('/api/projects',{method:'POST',body:JSON.stringify({name:document.getElementById('project-name').value,description:document.getElementById('project-description').value})});event.target.reset();loadWorkspace('projects');showToast('Projet créé.');}
+        async function saveMemory(event){event.preventDefault();await api('/api/memories',{method:'POST',body:JSON.stringify({text:document.getElementById('memory-text').value,category:document.getElementById('memory-category').value})});document.getElementById('memory-text').value='';loadWorkspace('memory');showToast('Souvenir ajouté à la mémoire de Rêve.');}
+        async function saveKnowledgeFile(input){const file=input.files&&input.files[0];if(!file)return;if(file.size>300*1024){showToast('Limite : 300 Ko par document.');input.value='';return;}try{const content=await file.text();await api('/api/knowledge',{method:'POST',body:JSON.stringify({name:file.name,content})});await loadKnowledge();showToast('Document ajouté à la bibliothèque locale.');}catch(e){showToast(e.message)}input.value='';}
+        async function loadKnowledge(){const target=document.getElementById('knowledge-list');if(!target)return;const data=await api('/api/knowledge');target.innerHTML='';if(!(data.documents||[]).length){target.textContent='Aucun document ajouté.';return;}data.documents.forEach(doc=>{const row=document.createElement('div');row.className='knowledge-row';const name=document.createElement('span');name.textContent=doc.name;const del=actionButton('Retirer',async()=>{await api('/api/knowledge/'+doc.id,{method:'DELETE'});loadKnowledge()},true);row.append(name,del);target.append(row)});}
+        async function rateLastAnswer(rating){try{await api('/api/feedback',{method:'POST',body:JSON.stringify({rating})});showToast('Merci, ton retour a été enregistré localement.');}catch(e){showToast(e.message)}}
+
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            if (!toast) return;
+            toast.textContent = message;
+            toast.classList.add('show');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => toast.classList.remove('show'), 3500);
+        }
+        document.addEventListener('click', event => {
+            const menu = document.getElementById('attach-menu');
+            if (menu && !menu.hidden && !event.target.closest('.attach-menu') && !event.target.closest('.input-plus')) menu.hidden = true;
+        });
+</script>
+</body>
+</html>

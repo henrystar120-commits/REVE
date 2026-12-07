@@ -1,0 +1,20 @@
+RÊVE 2.1 — INTERFACE STABLE & MÉMOIRE CONTEXTUELLE
+
+CONTENU DU PATCH
+- index.html : correction du layout responsive. La conversation défile indépendamment et la zone de saisie reste ancrée et visible. La direction violette, la sphère et l'introduction animée sont conservées.
+- server.js : contexte mieux ciblé. Rêve peut utiliser les souvenirs autorisés, les documents et les éléments pertinents des tâches, notes et projets. Le contexte envoyé au modèle est réduit pour limiter le temps de traitement sur un PC avec 8 Go de RAM.
+- Réglages Ollama : modèle conservé (qwen3:1.7b), modèle gardé en mémoire 30 minutes, génération limitée à 192 tokens pour accélérer les réponses courantes, 4 threads CPU.
+
+INSTALLATION
+1. Fermer uniquement la fenêtre du serveur Rêve. Laisser Ollama actif.
+2. Sauvegarder le dossier du projet ou au minimum index.html et server.js.
+3. Remplacer uniquement index.html et server.js avec les fichiers du dossier REVE-LOCAL-MOTEUR dans cette archive.
+4. Ne pas remplacer data/store.json : il contient les comptes, conversations et données locales.
+5. Relancer DEMARRER-REVE.ps1 et faire Ctrl+F5 dans le navigateur.
+
+IMPORTANT
+- L'introduction animée n'a pas été modifiée.
+- Le modèle reste local. Aucun service IA cloud n'est appelé.
+- Les souvenirs sont toujours ajoutés volontairement par l'utilisateur ; Rêve ne prétend pas apprendre ou s'entraîner automatiquement.
+- La rapidité dépend du PC et du modèle. Le réglage 192 tokens privilégie les réponses courantes plus courtes ; une demande complexe peut nécessiter plusieurs messages.
+- Le test d'intégration a été effectué avec un serveur Ollama simulé : les routes mémoire, tâches, notes, projets, documents et chat ont répondu correctement, y compris l'isolation des données entre invités. Le test ne remplace pas une vérification avec le modèle Ollama installé sur le PC.
